@@ -118,10 +118,10 @@ export function ContactForm() {
   };
 
   const inputClass =
-    "underline-input w-full bg-transparent border-0 border-b border-[#BDC8D1] px-0 py-2.5 text-[15px] leading-[24px] text-ink placeholder:text-[#3E484F]/70 transition-colors focus:border-accent aria-[invalid=true]:border-[#BA1A1A]";
+    "underline-input w-full bg-transparent border-0 border-b border-[#BDC8D1] px-0 py-2.5 text-[15px] leading-[24px] text-ink placeholder:text-[#3E484F]/70 transition-colors focus:border-primary aria-[invalid=true]:border-[#BA1A1A]";
 
   const selectClass =
-    "underline-input w-full cursor-pointer appearance-none bg-transparent border-0 border-b border-[#BDC8D1] px-0 py-2.5 pr-6 text-[15px] leading-[24px] text-ink transition-colors focus:border-accent";
+    "underline-input w-full cursor-pointer appearance-none bg-transparent border-0 border-b border-[#BDC8D1] px-0 py-2.5 pr-6 text-[15px] leading-[24px] text-ink transition-colors focus:border-primary";
 
   return (
     <form
@@ -353,6 +353,32 @@ export function ContactForm() {
         </div>
       </div>
 
+      {/* Text-and-Underline Inquiry Type Selector */}
+      <div className="flex flex-col gap-2.5">
+        <span className="text-xs font-medium tracking-[0.2px] text-ink">
+          Inquiry Topic
+        </span>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
+          {INQUIRY_TYPES.map((item) => {
+            const active = inquiryType === item;
+            return (
+              <button
+                key={item}
+                type="button"
+                onClick={() => setInquiryType(item)}
+                className={`border-b-2 pb-1 text-left text-xs font-medium transition-all duration-200 active:scale-[0.98] sm:text-sm ${
+                  active
+                    ? "border-primary font-semibold text-primary"
+                    : "border-transparent text-ink-muted hover:text-ink"
+                }`}
+              >
+                {item}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Row 4: Message */}
       <label className="flex flex-col gap-1">
         <span className="flex items-center justify-between text-xs font-medium tracking-[0.2px] text-ink">
@@ -372,18 +398,18 @@ export function ContactForm() {
         />
       </label>
 
-      {/* Full-width Flat Button matching template */}
+      {/* Bright Blue CTA matching the rest of the site */}
       <div className="flex flex-col gap-3 pt-2">
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex w-full items-center justify-center gap-2.5 bg-primary py-3.5 px-6 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-primary-hover active:scale-[0.99] disabled:opacity-80"
+          className="roll-group inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-[8px] bg-primary px-6 py-3.5 text-sm font-medium text-white transition-all duration-200 hover:bg-primary-hover active:scale-[0.99] disabled:opacity-70"
         >
           {status === "submitting" && (
             <>
               <span
                 aria-hidden="true"
-                className="h-4 w-4 animate-spin rounded-full border-2 border-ink/30 border-t-ink"
+                className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
               />
               <span>Opening WhatsApp...</span>
             </>
@@ -403,7 +429,24 @@ export function ContactForm() {
               <span>Inquiry Ready on WhatsApp</span>
             </>
           )}
-          {status === "idle" && <span>Send Inquiry</span>}
+          {status === "idle" && (
+            <>
+              <span>Send Inquiry</span>
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="arrow-turn h-3.5 w-3.5 shrink-0"
+              >
+                <path d="M4.5 11.5L11.5 4.5" />
+                <path d="M5.5 4.5H11.5V10.5" />
+              </svg>
+            </>
+          )}
         </button>
 
         {status === "success" && waLink && (

@@ -1,18 +1,9 @@
-import type { Metadata } from "next";
-import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { TopProgressBar } from "@/components/TopProgressBar";
-import { PageTransition } from "@/components/PageTransition";
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
+import { SiteChrome } from "@/components/SiteChrome";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE_URL, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -28,13 +19,57 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#4B5AB2",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Luvion Group — Move Up Now | Electric Motorcycles in Lilongwe",
-    template: "%s | Luvion Group",
+    default: "Electric Motorcycles & Mobility in Malawi | Luvion",
+    template: "%s | Luvion",
   },
   description:
-    "Luvion Group is an electric motorcycle company in Lilongwe, Malawi. Own a 100% electric motorcycle, join Kabaza Management, or book an electric ride with Vroom.",
+    "Discover Luvion, bringing 100% electric motorcycles, Kabaza management, and convenient Vroom rides to Lilongwe, Malawi.",
+  applicationName: "Luvion",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_MW",
+    url: SITE_URL,
+    siteName: "Luvion",
+    title: "Electric Motorcycles & Mobility in Malawi | Luvion",
+    description:
+      "Discover electric motorcycle ownership, Kabaza management, and Vroom rides in Lilongwe, Malawi.",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Luvion electric mobility in Lilongwe, Malawi",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Electric Motorcycles & Mobility in Malawi | Luvion",
+    description:
+      "Discover electric motorcycles, Kabaza management, and Vroom rides in Lilongwe, Malawi.",
+    images: ["/twitter-image"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+  category: "transportation",
 };
 
 export default function RootLayout({
@@ -47,18 +82,14 @@ export default function RootLayout({
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body
         suppressHydrationWarning
         className="min-h-full flex flex-col bg-background text-ink selection:bg-primary/40 selection:text-ink"
       >
-        <TopProgressBar />
-        <Header />
-        <main className="flex-1">
-          <PageTransition>{children}</PageTransition>
-        </main>
-        <Footer />
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

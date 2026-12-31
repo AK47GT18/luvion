@@ -13,8 +13,8 @@
   --ink-muted: #5a5755;
   --border-subtle: #d8ddf0;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 0.28s;
-  --duration-med: 0.55s;
+  --duration-fast: 0.34s;
+  --duration-med: 0.65s;
   --duration-slow: 0.85s;
   --duration-hero: 1.4s;
 }
@@ -32,9 +32,9 @@
   --color-ink-muted: var(--ink-muted);
   --color-border-subtle: var(--border-subtle);
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-heading: var(--font-instrument-serif), Georgia, serif;
+  --font-heading: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-editorial: var(--font-instrument-serif), Georgia, serif;
+  --font-editorial: var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
 html {
@@ -57,16 +57,12 @@ body {
 
 h1,
 h2,
-.font-editorial {
-  font-family: var(--font-editorial);
-  letter-spacing: -0.02em;
-}
-
 h3,
 h4,
+.font-editorial,
 .font-heading {
   font-family: var(--font-sans);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 /* Focus visibility for WCAG AA compliance */
@@ -96,29 +92,29 @@ h4,
   background-size: 32px 33px;
 }
 
-/* Editorial typography scale (Instrument Serif display + Inter body) */
+/* Editorial typography scale (Inter — matching Contact Us page) */
 .type-hero {
-  font-family: var(--font-editorial);
-  font-size: clamp(2.85rem, 6.2vw, 5.75rem);
-  font-weight: 400;
-  line-height: 0.98;
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1.04;
   letter-spacing: -0.03em;
 }
 
 .type-h1-page {
-  font-family: var(--font-editorial);
-  font-size: clamp(2.6rem, 5.4vw, 4.75rem);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.025em;
+  font-family: var(--font-sans);
+  font-size: clamp(2.25rem, 4.6vw, 4rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.028em;
 }
 
 .type-h2 {
-  font-family: var(--font-editorial);
-  font-size: clamp(2.1rem, 4vw, 3.65rem);
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans);
+  font-size: clamp(1.85rem, 3.4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
 }
 
 .type-h3 {
@@ -130,11 +126,11 @@ h4,
 }
 
 .type-statement {
-  font-family: var(--font-editorial);
-  font-size: clamp(1.75rem, 3.3vw, 2.85rem);
-  font-weight: 400;
-  line-height: 1.14;
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
 }
 
 /* 1. Hero editorial settle zoom */
@@ -176,16 +172,16 @@ h4,
 @media (prefers-reduced-motion: no-preference) {
   .word-reveal-item {
     opacity: 0;
-    animation: word-reveal 550ms var(--ease-editorial) forwards;
+    animation: word-reveal 750ms var(--ease-editorial) forwards;
     animation-delay: var(--word-delay, 0ms);
   }
 }
 
-/* 3. Page fade transition */
+/* 3. Page fade & settle transition */
 @keyframes page-fade-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -195,7 +191,7 @@ h4,
 
 @media (prefers-reduced-motion: no-preference) {
   .animate-page-fade {
-    animation: page-fade-in 360ms var(--ease-editorial) forwards;
+    animation: page-fade-in 620ms var(--ease-editorial) forwards;
   }
 }
 
@@ -209,11 +205,32 @@ h4,
 @media (prefers-reduced-motion: no-preference) {
   .reveal-hidden {
     opacity: 0;
-    transform: translateY(26px);
+    transform: translateY(22px);
+  }
+  .reveal-hidden.reveal-left {
+    transform: translateX(-28px);
+  }
+  .reveal-hidden.reveal-right {
+    transform: translateX(28px);
+  }
+  .reveal-hidden.reveal-scale {
+    transform: scale(0.97) translateY(16px);
+  }
+  .reveal-hidden.reveal-curtain {
+    opacity: 0;
+    transform: translateY(18px);
   }
   .reveal-visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
+  }
+  .reveal-visible.reveal-curtain {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-visible .stagger-item {
+    animation: word-reveal 720ms var(--ease-editorial) both;
+    animation-delay: var(--stagger-delay, 0ms);
   }
 }
 
@@ -225,7 +242,77 @@ h4,
   }
 }
 
-/* 4b. Rolling pill button + rotating diagonal arrow */
+/* 4b. Cinematic clip-path image mask reveal */
+.clip-reveal-wrap {
+  overflow: hidden;
+}
+
+.clip-reveal-img {
+  transition: transform 1.1s var(--ease-editorial);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .clip-reveal-hidden {
+    clip-path: inset(10% 0 10% 0);
+  }
+  .clip-reveal-hidden .clip-reveal-img {
+    transform: scale(1.07);
+  }
+  .clip-reveal-visible {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1.05s var(--ease-editorial);
+  }
+  .clip-reveal-visible .clip-reveal-img {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clip-reveal-hidden,
+  .clip-reveal-visible {
+    clip-path: none;
+  }
+  .clip-reveal-img {
+    transform: none;
+  }
+}
+
+/* 4c. Subtle scroll-driven parallax & horizontal editorial drift */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes subtle-parallax {
+      from {
+        transform: translateY(-4%) scale(1.06);
+      }
+      to {
+        transform: translateY(4%) scale(1.06);
+      }
+    }
+
+    .scroll-parallax-bg {
+      animation: subtle-parallax linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    @keyframes editorial-drift {
+      from {
+        transform: translateX(4%);
+      }
+      to {
+        transform: translateX(-6%);
+      }
+    }
+
+    .scroll-editorial-drift {
+      animation: editorial-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+/* 4d. Rolling pill button + rotating/diagonal-shift arrow */
 .roll-track {
   display: grid;
   height: 1.25em;
@@ -247,7 +334,69 @@ h4,
     transform: translateY(-100%);
   }
   .roll-group:hover .arrow-turn {
-    transform: rotate(45deg);
+    transform: translate(3px, -3px);
+  }
+}
+
+/* 4e. Left-to-right animated underline for editorial text actions */
+.editorial-underline {
+  position: relative;
+}
+
+.editorial-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0.32);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-editorial);
+}
+
+@media (hover: hover) {
+  .editorial-underline:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* 4f. Blue movement line draw */
+@keyframes line-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.movement-line {
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .movement-line-active {
+    animation: line-draw 0.9s var(--ease-editorial) both;
+  }
+}
+
+/* 4g. Subtle fare/toggle pop */
+@keyframes fare-pop {
+  0% {
+    opacity: 0.55;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fare-pop {
+    animation: fare-pop 240ms var(--ease-editorial) both;
   }
 }
 

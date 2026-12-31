@@ -1,0 +1,44 @@
+# Luvion Group
+
+> Electric mobility company in Lilongwe, Malawi — offering 100% electric motorcycle ownership, hands-off Kabaza Management, and clean city rides with Vroom.
+
+## Key Facts
+- Company: Luvion Group
+- Slogan: Move Up Now
+- Location: Area 33, near Kamuzu Central Hospital Roundabout (opposite KUHeS side), Lilongwe, Malawi
+- Phone / WhatsApp: +265 888 26 15 03
+- Social: @theluviongroup (Facebook, Instagram)
+
+## Products & Services
+
+### Taili 72V Electric Motorcycle (`/motorcycle`)
+- Price: MK4,500,000 (complete package)
+- Powertrain: 72V high-efficiency electric, direct-drive brushless hub motor
+- Top Speed: Up to 80 km/h
+- Range per Charge: Up to 120 km
+- Charging Time: 6–7 hours overnight from a standard household wall socket
+- Braking & Safety: Front and rear hydraulic disc brakes, LED headlight & DRLs, digital LCD/LED display, anti-theft alarm & keyless lock
+- Included Kit: Protective helmet, weatherproof raincoat, and home wall charger
+
+### Kabaza Management (`/kabaza-management`)
+- 5-step managed fleet programme:
+  1. Buy Your Electric Bike (MK4,500,000)
+  2. Sign Management Agreement
+  3. Rider Assignment & Onboarding
+  4. Daily Operations & Collections
+  5. Agreed Monthly Returns
+
+### Vroom Electric City Rides (`/book-a-ride`)
+- Partner: Vroom
+- Service Area: Lilongwe, Malawi
+- Published Rate: MK1,000 per km (e.g., 5 km = MK5,000)
+- Booking: Online fare estimator with direct WhatsApp dispatch
+
+## Canonical Pages
+- Home: `/`
+- About: `/about`
+- Services: `/services`
+- Taili Electric Motorcycle: `/motorcycle`
+- Kabaza Management: `/kabaza-management`
+- Book a Ride (Vroom): `/book-a-ride`
+- Contact: `/contact`

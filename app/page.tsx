@@ -1,9 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
+import { localBusinessJsonLd } from "@/lib/seo";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
-import { Reveal, WordReveal } from "@/components/Reveal";
-import { RollButton } from "@/components/RollButton";
+import { ClipReveal, Reveal, WordReveal } from "@/components/Reveal";
+import {
+  BlueCircleAction,
+  EditorialLink,
+  RollButton,
+} from "@/components/RollButton";
 import { CountUp } from "@/components/CountUp";
-import { HomeShowcaseTabs } from "@/components/HomeShowcaseTabs";
+import { TailiEditorialShowcase } from "@/components/TailiEditorialShowcase";
+import { ServicesEditorialIndex } from "@/components/ServicesEditorialIndex";
 import { HomeHighlightsWheel } from "@/components/HomeHighlightsWheel";
 import {
   LUVION_CONTACT,
@@ -11,43 +19,18 @@ import {
   RIDE_PRICING,
 } from "@/lib/constants";
 
-const MOBILITY_SERVICES = [
-  {
-    index: "01",
-    title: "Own a bike",
-    subtitle: `${MOTORCYCLE_SPECS.priceDisplay} · Personal electric mobility`,
-    description:
-      "Complete 100% electric motorcycle package with helmet, weatherproof raincoat, and home charger included.",
-    src: "/images/taili-silver.jpg",
-    href: "/motorcycle",
-    cta: "Explore Taili",
-  },
-  {
-    index: "02",
-    title: "Kabaza Management",
-    subtitle: "Managed fleet · Monthly returns",
-    description:
-      "Buy a bike and partner with Luvion. We handle rider placement, daily operations, and scheduled maintenance.",
-    src: "/images/taili-rhino.jpg",
-    href: "/kabaza-management",
-    cta: "View Kabaza Program",
-  },
-  {
-    index: "03",
-    title: RIDE_PRICING.partnerName,
-    subtitle: `${RIDE_PRICING.rateDisplay} · City rides`,
-    description:
-      "Convenient, quiet zero-emission rides across Lilongwe in mobility partnership with Vroom.",
-    src: "/images/taili-saibei.jpg",
-    href: "/book-a-ride",
-    cta: "Book a ride",
-  },
-];
+export const metadata: Metadata = {
+  title: "Electric Motorcycles & Mobility in Malawi | Luvion",
+  description:
+    "Discover Luvion, bringing 100% electric motorcycles, Kabaza management, and convenient Vroom rides to Lilongwe, Malawi.",
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   return (
     <div className="bg-white text-ink">
-      {/* 1. Full-Bleed Editorial Hero + Performance Strip */}
+      <JsonLd data={localBusinessJsonLd()} />
+      {/* 1. Full-Bleed Automotive Campaign Hero */}
       <section className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-primary pt-28">
         <div className="absolute inset-0 z-0">
           <PhotoPlaceholder
@@ -64,205 +47,310 @@ export default function HomePage() {
 
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-0 bg-gradient-to-t from-[#4B5AB2]/92 via-[#4B5AB2]/50 to-[#151312]/55"
+          className="absolute inset-0 z-0 bg-gradient-to-t from-[#151312]/80 via-[#4B5AB2]/45 to-[#151312]/45"
         />
 
-        <div className="relative z-10 mx-auto my-auto w-full max-w-[1320px] px-5 py-14 md:px-10">
-          <div className="flex max-w-2xl flex-col items-start gap-5">
+        <div className="relative z-10 mx-auto my-auto w-full max-w-[1320px] px-5 py-16 md:px-10">
+          <div className="flex max-w-3xl flex-col items-start gap-6">
             <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-lilac">
-              The Future of Mobility &bull; Lilongwe
+              Electric Mobility &bull; {LUVION_CONTACT.city}
             </p>
             <h1 className="type-hero text-white">
               <span className="block">
-                <WordReveal text="Move Up Now." baseDelay={40} stepDelay={65} />
+                <WordReveal
+                  text="Move Differently."
+                  baseDelay={40}
+                  stepDelay={65}
+                />
               </span>
-              <span className="mt-1 block italic text-sky-text">
-                <WordReveal text="Ride Electric." baseDelay={180} stepDelay={65} />
+              <span className="mt-1 block text-sky-text">
+                <WordReveal
+                  text="Move Electric."
+                  baseDelay={180}
+                  stepDelay={65}
+                />
               </span>
             </h1>
 
             <p className="max-w-md text-base leading-relaxed text-sky-text sm:text-[17px]">
-              A smarter way to move through the city — own a bike for{" "}
-              {MOTORCYCLE_SPECS.priceDisplay}, partner through Kabaza
-              Management, or ride with {RIDE_PRICING.partnerName}.
+              Meet the Taili. Electric mobility for everyday journeys in
+              Lilongwe.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <RollButton
+            <div className="flex flex-wrap items-center gap-8 pt-2">
+              <BlueCircleAction
                 href="/motorcycle"
                 label="Explore Taili"
-                variant="light"
+                tone="light"
               />
-              <RollButton
+              <EditorialLink
                 href="/book-a-ride"
                 label="Discover Vroom"
-                variant="glass"
+                tone="light"
               />
             </div>
           </div>
         </div>
 
-        {/* Bottom Performance Strip */}
-        <div className="relative z-10 border-t border-white/15 bg-[#151312]/25 backdrop-blur-xs">
-          <div className="mx-auto flex w-full max-w-[1320px] flex-col justify-between gap-6 px-5 py-7 md:flex-row md:items-end md:px-10">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-lilac">
-              Built for everyday mobility
-            </p>
+        <div className="relative z-10 mx-auto flex w-full max-w-[1320px] items-center justify-between px-5 pb-7 md:px-10">
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-lilac/90">
+            Built around movement &bull; Lilongwe
+          </span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-sky-text/80">
+            Scroll &darr;
+          </span>
+        </div>
+      </section>
 
-            <div className="flex flex-wrap items-baseline gap-10 md:gap-14">
-              <div>
-                <p className="whitespace-nowrap font-sans text-2xl font-semibold text-white tabular-nums md:text-[34px] md:leading-none">
-                  <CountUp end={MOTORCYCLE_SPECS.topSpeed} suffix=" km/h" />
-                </p>
-                <p className="mt-1.5 text-xs text-sky-text">Top Speed</p>
-              </div>
-              <div>
-                <p className="whitespace-nowrap font-sans text-2xl font-semibold text-white tabular-nums md:text-[34px] md:leading-none">
-                  <CountUp end={MOTORCYCLE_SPECS.range} suffix=" km" />
-                </p>
-                <p className="mt-1.5 text-xs text-sky-text">Range Per Charge</p>
-              </div>
-              <div>
-                <p className="whitespace-nowrap font-sans text-2xl font-semibold text-white tabular-nums md:text-[34px] md:leading-none">
-                  6–7 hrs
-                </p>
-                <p className="mt-1.5 text-xs text-sky-text">
-                  Overnight Home Charge
-                </p>
-              </div>
-            </div>
+      {/* 2. Pure White Borderless Stats Strip (Full Section Width + Count Animations) */}
+      <section className="w-full bg-white text-ink">
+        <div className="grid w-full grid-cols-2 gap-8 px-5 py-14 sm:px-8 md:grid-cols-4 md:px-14 md:py-16">
+          <div>
+            <p className="font-sans text-4xl font-semibold tracking-tight text-ink tabular-nums sm:text-5xl">
+              <CountUp end={72} suffix="V" />
+            </p>
+            <p className="mt-1.5 text-xs font-medium text-ink-muted sm:text-sm">
+              Brushless Hub Motor
+            </p>
+          </div>
+          <div>
+            <p className="font-sans text-4xl font-semibold tracking-tight text-ink tabular-nums sm:text-5xl">
+              <CountUp end={MOTORCYCLE_SPECS.topSpeed} suffix=" km/h" />
+            </p>
+            <p className="mt-1.5 text-xs font-medium text-ink-muted sm:text-sm">
+              Top Electric Speed*
+            </p>
+          </div>
+          <div>
+            <p className="font-sans text-4xl font-semibold tracking-tight text-ink tabular-nums sm:text-5xl">
+              <CountUp end={MOTORCYCLE_SPECS.range} suffix=" km" />
+            </p>
+            <p className="mt-1.5 text-xs font-medium text-ink-muted sm:text-sm">
+              Range Per Charge*
+            </p>
+          </div>
+          <div>
+            <p className="font-sans text-4xl font-semibold tracking-tight text-ink tabular-nums sm:text-5xl">
+              <CountUp end={6} suffix="–7 hrs" />
+            </p>
+            <p className="mt-1.5 text-xs font-medium text-ink-muted sm:text-sm">
+              Overnight Home Charge*
+            </p>
           </div>
         </div>
       </section>
 
-      {/* 2. Brand Introduction — Asymmetric Image & Editorial Text */}
-      <section id="about" className="bg-white py-20 md:py-28">
+      {/* 3. Asymmetric Editorial Spread + 2x2 Photo Mosaic (Matching Reference Bottom) */}
+      <section id="about" className="bg-white py-16 md:py-24">
         <div className="mx-auto max-w-[1320px] px-5 md:px-10">
-          <Reveal>
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-              <div className="group overflow-hidden rounded-[10px] bg-soft lg:col-span-7">
-                <PhotoPlaceholder
-                  src="/images/taili-silver.jpg"
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  label="Taili 100% electric motorcycle in Lilongwe"
-                  aspectClass="aspect-[16/10]"
-                  variant="motorcycle"
-                  zoomOnHover
-                  className="rounded-none"
-                />
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+            {/* Left Column: Year/Tag + Horizontal Service Labels + Bottom CTA */}
+            <Reveal variant="left" className="flex flex-col justify-between gap-12 lg:col-span-5">
+              <div className="space-y-8">
+                <p className="font-mono text-sm font-medium text-ink">
+                  2026 &bull; Area 33, Lilongwe
+                </p>
+
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium">
+                  <Link
+                    href="/motorcycle"
+                    className="font-semibold text-ink transition-colors hover:text-primary"
+                  >
+                    Electric Ownership
+                  </Link>
+                  <Link
+                    href="/kabaza-management"
+                    className="text-ink-muted transition-colors hover:text-primary"
+                  >
+                    Kabaza Management
+                  </Link>
+                  <Link
+                    href="/book-a-ride"
+                    className="text-ink-muted transition-colors hover:text-primary"
+                  >
+                    Vroom Rides
+                  </Link>
+                </div>
               </div>
 
-              <div className="flex flex-col items-start gap-6 lg:col-span-5">
-                <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-primary">
-                  Who We Are
-                </p>
-                <h2 className="type-h2 text-ink">
-                  Moving Malawi{" "}
-                  <span className="italic text-primary">forward.</span>
-                </h2>
-                <p className="text-base leading-[1.65] text-ink-muted">
-                  Electric mobility built around everyday journeys, smarter
-                  ownership, and a quieter, fuel-free way to get around{" "}
-                  {LUVION_CONTACT.city}. Visit our showroom at{" "}
-                  {LUVION_CONTACT.address} to experience the fleet in person.
+              <div className="space-y-4">
+                <h2 className="type-h3 text-ink">Move Up Now.</h2>
+                <p className="max-w-sm text-sm leading-relaxed text-ink-muted">
+                  Visit our Area 33 showroom near Kamuzu Central Hospital
+                  Roundabout (opposite KUHeS side) or connect with our team
+                  directly.
                 </p>
                 <div className="pt-1">
                   <RollButton
-                    href="/about"
-                    label="Our story"
-                    variant="outline"
+                    href="/contact"
+                    label="Contact Our Team"
+                    variant="primary"
                   />
                 </div>
               </div>
+            </Reveal>
+
+            {/* Right Column: Editorial Statement + 2x2 Photography Mosaic */}
+            <div className="space-y-10 lg:col-span-7">
+              <Reveal variant="right">
+                <p className="text-xl font-medium leading-[1.45] tracking-[-0.015em] text-ink sm:text-2xl lg:text-[28px]">
+                  Replacing noisy petrol trips and fuel queues in Lilongwe with
+                  quiet 72V electric motorcycles, managed Kabaza operations, and
+                  clean city rides with {RIDE_PRICING.partnerName}.
+                </p>
+              </Reveal>
+
+              <div className="grid grid-cols-2 gap-4 sm:gap-5">
+                <ClipReveal className="aspect-[16/11] rounded-[10px] bg-soft">
+                  <PhotoPlaceholder
+                    src="/images/taili-silver.jpg"
+                    sizes="(max-width: 1024px) 50vw, 28vw"
+                    label="Taili Electric Motorcycle Silver"
+                    aspectClass="h-full w-full"
+                    variant="motorcycle"
+                    className="rounded-none"
+                  />
+                </ClipReveal>
+                <ClipReveal className="aspect-[16/11] rounded-[10px] bg-soft">
+                  <PhotoPlaceholder
+                    src="/images/taili-cutout.png"
+                    fit="contain"
+                    sizes="(max-width: 1024px) 50vw, 28vw"
+                    label="Taili Studio Profile"
+                    aspectClass="h-full w-full"
+                    variant="motorcycle"
+                    className="rounded-none"
+                  />
+                </ClipReveal>
+                <ClipReveal className="aspect-[16/11] rounded-[10px] bg-soft">
+                  <PhotoPlaceholder
+                    src="/images/taili-rhino.jpg"
+                    sizes="(max-width: 1024px) 50vw, 28vw"
+                    label="Taili Kabaza Fleet"
+                    aspectClass="h-full w-full"
+                    variant="motorcycle"
+                    className="rounded-none"
+                  />
+                </ClipReveal>
+                <ClipReveal className="aspect-[16/11] rounded-[10px] bg-soft">
+                  <PhotoPlaceholder
+                    src="/images/taili-saibei.jpg"
+                    sizes="(max-width: 1024px) 50vw, 28vw"
+                    label="Luvion x Vroom City Ride"
+                    aspectClass="h-full w-full"
+                    variant="motorcycle"
+                    className="rounded-none"
+                  />
+                </ClipReveal>
+              </div>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* 3. Product Showcase — Taili Electric & Interactive Estimator */}
-      <section className="border-t border-border-subtle bg-soft/60 py-20 md:py-28">
+      {/* Blue Movement Line Transition */}
+      <div className="h-[2px] w-full bg-primary/15">
+        <div className="movement-line movement-line-active h-full w-3/5 bg-primary" />
+      </div>
+
+      {/* 4. Taili — Sticky Product Immersion */}
+      <section className="bg-white py-24 md:py-32">
         <div className="mx-auto max-w-[1320px] px-5 md:px-10">
-          <Reveal>
-            <HomeShowcaseTabs />
-          </Reveal>
+          <TailiEditorialShowcase />
         </div>
       </section>
 
-      {/* 4. Mobility Services — Editorial Image & Text Columns */}
-      <section className="border-t border-border-subtle bg-white py-20 md:py-28">
+      {/* 5. Services — Interactive Typographic Index */}
+      <section className="bg-white py-20 md:py-28">
         <div className="mx-auto max-w-[1320px] px-5 md:px-10">
-          <Reveal>
-            <div className="mb-12 grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
-              <div className="lg:col-span-7">
+          <Reveal variant="scale">
+            <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <div>
                 <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-primary">
-                  Mobility Services
+                  Three Ways to Move
                 </p>
                 <h2 className="type-h2 mt-3 text-ink">
-                  More than just{" "}
-                  <span className="italic text-ink-muted">a motorcycle.</span>
+                  Choose your <span className="text-primary">journey.</span>
                 </h2>
               </div>
-              <div className="lg:col-span-5">
-                <p className="max-w-md text-sm leading-relaxed text-ink-muted lg:ml-auto lg:text-right sm:text-base">
-                  Three clear pathways into electric mobility — personal
-                  ownership, managed Kabaza returns, and clean city rides.
-                </p>
-              </div>
+              <EditorialLink href="/services" label="Explore all services" />
             </div>
 
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-              {MOBILITY_SERVICES.map((service) => (
-                <Link
-                  key={service.index}
-                  href={service.href}
-                  className="editorial-card group flex flex-col justify-between gap-5"
-                >
-                  <div className="space-y-4">
-                    <div className="overflow-hidden rounded-[10px] bg-soft">
-                      <PhotoPlaceholder
-                        src={service.src}
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        label={service.title}
-                        aspectClass="aspect-[4/3]"
-                        variant="motorcycle"
-                        zoomOnHover
-                        className="rounded-none"
-                      />
-                    </div>
-                    <div className="flex items-center justify-between border-b border-border-subtle pb-3">
-                      <span className="font-mono text-xs font-medium uppercase tracking-wider text-primary">
-                        {service.index} &bull; {service.subtitle}
-                      </span>
-                      <svg
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.75"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                        className="arrow-turn h-4 w-4 text-ink transition-colors group-hover:text-primary"
-                      >
-                        <path d="M4.5 11.5L11.5 4.5" />
-                        <path d="M5.5 4.5H11.5V10.5" />
-                      </svg>
-                    </div>
-                    <h3 className="font-editorial text-3xl font-normal tracking-tight text-ink transition-colors group-hover:text-primary">
-                      {service.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-ink-muted">
-                      {service.description}
-                    </p>
-                  </div>
-                </Link>
-              ))}
+            <ServicesEditorialIndex />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 6. Vroom — Full-Bleed Campaign + SVG Blue Route Line */}
+      <section className="relative flex min-h-[72svh] w-full items-end overflow-hidden bg-ink py-20 md:py-28">
+        <div className="scroll-parallax-bg absolute inset-0 z-0">
+          <PhotoPlaceholder
+            src="/images/taili-saibei.jpg"
+            sizes="100vw"
+            label="Luvion x Vroom Electric Rides in Lilongwe"
+            aspectClass="h-full w-full"
+            variant="hero"
+            className="rounded-none"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-0 bg-gradient-to-t from-[#151312]/90 via-[#151312]/45 to-[#4B5AB2]/40"
+        />
+
+        {/* Decorative SVG Blue Movement Route Graphic */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1200 180"
+          fill="none"
+          className="pointer-events-none absolute right-0 bottom-1/3 left-0 z-0 w-full opacity-45"
+        >
+          <path
+            d="M0 140 C 260 140, 320 40, 600 75 C 880 110, 960 20, 1200 35"
+            stroke="#A2A8D6"
+            strokeWidth="2"
+            strokeDasharray="6 6"
+          />
+          <circle
+            cx="600"
+            cy="75"
+            r="5"
+            fill="#4B5AB2"
+            stroke="#A2A8D6"
+            strokeWidth="2"
+          />
+        </svg>
+
+        <div className="relative z-10 mx-auto w-full max-w-[1320px] px-5 md:px-10">
+          <Reveal variant="curtain">
+            <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+              <div className="max-w-2xl space-y-4">
+                <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-lilac">
+                  {RIDE_PRICING.partnerName} / {LUVION_CONTACT.city}
+                </p>
+                <h2 className="type-h1-page text-white">
+                  Your city.{" "}
+                  <span className="text-sky-text">Your journey.</span>
+                </h2>
+              </div>
+
+              <div className="flex flex-col items-start gap-5 lg:items-end">
+                <p className="font-sans text-3xl font-semibold tracking-tight text-white tabular-nums">
+                  {RIDE_PRICING.rateDisplay}
+                </p>
+                <BlueCircleAction
+                  href="/book-a-ride"
+                  label="Book a ride"
+                  tone="light"
+                />
+              </div>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* 5. Customer Stories & Highlights Wheel (Preserved) */}
-      <section className="overflow-hidden border-t border-border-subtle bg-white py-20 md:py-28">
+      {/* 7. Customer Stories & Highlights Wheel (Preserved Design) */}
+      <section className="overflow-hidden bg-white py-24 md:py-28">
         <div className="mx-auto max-w-[1320px] px-5 md:px-10">
           <Reveal>
             <div className="mx-auto mb-10 flex max-w-2xl flex-col items-center gap-2 text-center">
@@ -270,8 +358,8 @@ export default function HomePage() {
                 Customer Stories
               </p>
               <h2 className="type-h2 text-ink">
-                Five reasons <span className="text-primary">Lilongwe</span> moves
-                with <span className="italic">Luvion</span>
+                Five reasons <span className="text-primary">Lilongwe</span>{" "}
+                moves with Luvion
               </h2>
               <p className="text-sm text-ink-muted">
                 Transparent pricing, practical specs, and local support in Area
@@ -284,41 +372,45 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Full-Bleed Editorial CTA Banner (Bright Blue Backdrop + Light Blue Text) */}
-      <section className="relative flex min-h-[380px] w-full items-center overflow-hidden bg-primary px-5 py-20 md:px-10">
-        <PhotoPlaceholder
-          src="/images/taili-phoenix.jpg"
-          sizes="100vw"
-          label="Luvion electric motorcycle showcase"
-          aspectClass="absolute inset-0 h-full w-full"
-          variant="hero"
-          className="rounded-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#4B5AB2]/95 via-[#4B5AB2]/82 to-[#151312]/55"
-        />
-
-        <div className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <div className="max-w-xl">
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-lilac">
-              Come See Us &bull; {LUVION_CONTACT.city}
+      {/* 8. Special Full-Width Blue Action — Let's talk. */}
+      <section className="w-full bg-primary text-white">
+        <div className="mx-auto flex w-full max-w-[1320px] flex-col justify-between gap-10 px-5 py-20 md:flex-row md:items-end md:px-10 md:py-28">
+          <div className="space-y-4">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-lilac">
+              Area 33 Showroom &bull; {LUVION_CONTACT.phoneDisplay}
             </p>
-            <h2 className="type-h2 mt-3 text-white">
-              Let&apos;s get you <span className="italic text-sky-text">moving.</span>
-            </h2>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-sky-text sm:text-base">
-              Visit the Luvion showroom in {LUVION_CONTACT.address} or reach
-              our team directly on WhatsApp.
-            </p>
+            <Link
+              href="/contact"
+              className="group inline-flex items-baseline gap-5"
+            >
+              <span className="font-heading text-5xl font-semibold tracking-tight text-white transition-colors duration-250 group-hover:text-sky-text sm:text-7xl">
+                Let&apos;s talk.
+              </span>
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="h-8 w-8 text-lilac transition-transform duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5 sm:h-11 sm:w-11"
+              >
+                <path d="M4.5 11.5L11.5 4.5" />
+                <path d="M5.5 4.5H11.5V10.5" />
+              </svg>
+            </Link>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <RollButton href="/contact" label="Get in Touch" variant="light" />
-            <RollButton
+          <div className="flex flex-col items-start gap-4 md:items-end">
+            <p className="max-w-xs text-sm leading-relaxed text-sky-text md:text-right">
+              Visit us at {LUVION_CONTACT.address} or message our team directly
+              on WhatsApp.
+            </p>
+            <EditorialLink
               href={LUVION_CONTACT.whatsappBase}
               label={`WhatsApp ${LUVION_CONTACT.phoneDisplay}`}
-              variant="glass"
+              tone="light"
               external
             />
           </div>

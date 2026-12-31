@@ -2,15 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { KABAZA_STEPS } from "@/lib/constants";
-import { PhotoPlaceholder } from "./PhotoPlaceholder";
-
-const STEP_PHOTOS = [
-  { src: "/images/taili-cutout.png", fit: "contain" as const, label: "Buy Your Electric Bike" },
-  { src: "/images/taili-silver.jpg", fit: "cover" as const, label: "Sign Management Agreement" },
-  { src: "/images/taili-rhino.jpg", fit: "cover" as const, label: "Rider Assignment & Onboarding" },
-  { src: "/images/taili-phoenix.jpg", fit: "cover" as const, label: "Daily Operations & Collections" },
-  { src: "/images/taili-hero.jpg", fit: "cover" as const, label: "Agreed Monthly Returns" },
-];
+import { KabazaStepIllustration } from "./KabazaStepIllustration";
 
 export function KabazaStepsPinned() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -42,68 +34,53 @@ export function KabazaStepsPinned() {
   }, []);
 
   const currentStep = KABAZA_STEPS[activeIndex] ?? KABAZA_STEPS[0];
-  const currentPhoto = STEP_PHOTOS[activeIndex] ?? STEP_PHOTOS[0];
 
   return (
-    <section className="bg-soft px-3 py-6 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-[1440px] rounded-2xl border border-white/10 bg-ink bg-grid-dark px-5 py-20 text-white sm:px-8 lg:px-12 lg:py-24">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+    <section className="bg-white py-20 md:py-28">
+      <div className="mx-auto max-w-[1320px] px-5 md:px-10">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
           {/* Pinned Left Column on Desktop */}
-          <div className="space-y-6 lg:sticky lg:top-24 lg:col-span-5">
+          <div className="space-y-8 lg:sticky lg:top-24 lg:col-span-5">
             <div>
-              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-primary">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-primary">
                 Step-by-Step Process
-              </span>
-              <h2 className="mt-3 font-heading text-3xl font-semibold leading-[1.08] tracking-[-0.025em] text-white sm:text-4xl">
-                How Kabaza Management works
+              </p>
+              <h2 className="type-h2 mt-2 text-ink">
+                How Kabaza Management{" "}
+                <span className="text-primary">works.</span>
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-white/75 sm:text-base">
+              <p className="mt-3 text-sm leading-[1.7] text-ink-muted sm:text-base">
                 You own the electric motorcycle. Luvion handles rider placement,
                 daily operations, and collections — paying agreed monthly
                 returns.
               </p>
             </div>
 
-            {/* Active Step Indicator + Dynamic Taili Photo Stage */}
-            <div className="relative overflow-hidden rounded-xl border border-white/15 bg-[#10253A]">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute left-2.5 top-2.5 z-20 h-3 w-3 border-l border-t border-white/35"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute right-2.5 top-2.5 z-20 h-3 w-3 border-r border-t border-white/35"
-              />
-
-              <div className="relative aspect-[16/9] w-full bg-[#0D2136]">
-                <PhotoPlaceholder
-                  src={currentPhoto.src}
-                  fit={currentPhoto.fit}
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  label={currentPhoto.label}
-                  aspectClass="h-full w-full"
-                  variant="kabaza"
-                  className="rounded-none bg-transparent"
+            {/* Clean Cutout Cartoon Stage (No Box, No Borders) */}
+            <div className="space-y-4">
+              <div className="relative aspect-[4/3] w-full max-w-[360px]">
+                <KabazaStepIllustration
+                  step={currentStep.step}
+                  className="h-full w-full transition-all duration-300"
                 />
               </div>
 
-              <div className="border-t border-white/10 p-5">
-                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-primary">
-                  <span>Active Step</span>
-                  <span className="tabular-nums">
+              <div className="max-w-[360px] space-y-2.5">
+                <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.16em] text-primary">
+                  <span>Step {currentStep.step}</span>
+                  <span className="tabular-nums text-ink-muted">
                     {currentStep.step} / 0{KABAZA_STEPS.length}
                   </span>
                 </div>
-                <p className="mt-1.5 font-heading text-lg font-bold text-white">
+                <p className="font-sans text-lg font-semibold text-ink">
                   {currentStep.title}
                 </p>
-
                 <div
                   aria-hidden="true"
-                  className="mt-4 h-1 w-full overflow-hidden rounded-full bg-white/10"
+                  className="h-[2px] w-full overflow-hidden bg-border-subtle"
                 >
                   <div
-                    className="h-full rounded-full bg-primary transition-all duration-300 ease-out"
+                    className="h-full bg-primary transition-all duration-300 ease-out"
                     style={{
                       width: `${((activeIndex + 1) / KABAZA_STEPS.length) * 100}%`,
                     }}
@@ -113,43 +90,46 @@ export function KabazaStepsPinned() {
             </div>
           </div>
 
-          {/* Scrolling Steps Column */}
-          <div className="space-y-4 lg:col-span-7">
+          {/* Unboxed Hairline-Divided Steps Column */}
+          <div className="divide-y divide-border-subtle border-y border-border-subtle lg:col-span-7">
             {KABAZA_STEPS.map((item, idx) => {
               const isActive = idx === activeIndex;
               return (
                 <button
                   key={item.step}
-                  type="button"
                   ref={(el) => {
                     stepRefs.current[idx] = el;
                   }}
+                  type="button"
                   data-step-index={idx}
                   onClick={() => setActiveIndex(idx)}
-                  className={`relative block w-full cursor-pointer rounded-xl border p-7 text-left transition-all duration-250 sm:p-8 ${
+                  aria-current={isActive ? "step" : undefined}
+                  className={`group flex w-full items-start gap-6 py-7 pl-4 text-left transition-colors duration-250 ${
                     isActive
-                      ? "border-primary/60 bg-[#122A42] shadow-lg"
-                      : "border-white/10 bg-[#0F2134]/75 hover:border-white/25"
+                      ? "border-l-2 border-primary bg-soft/45"
+                      : "border-l-2 border-transparent hover:bg-soft/25"
                   }`}
                 >
-                  <div className="flex items-start gap-5">
-                    <span
-                      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold transition-colors duration-200 ${
+                  <span
+                    className={`mt-0.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] tabular-nums transition-colors ${
+                      isActive ? "text-primary" : "text-ink-muted"
+                    }`}
+                  >
+                    {item.step}
+                  </span>
+                  <div className="space-y-1.5">
+                    <h3
+                      className={`font-sans text-xl font-semibold tracking-tight transition-colors ${
                         isActive
-                          ? "bg-primary text-ink"
-                          : "border border-white/20 bg-white/5 text-white/75"
+                          ? "text-ink"
+                          : "text-ink/80 group-hover:text-ink"
                       }`}
                     >
-                      {item.step}
-                    </span>
-                    <div>
-                      <h3 className="font-heading text-xl font-bold text-white">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-white/75 sm:text-base">
-                        {item.description}
-                      </p>
-                    </div>
+                      {item.title}
+                    </h3>
+                    <p className="text-sm leading-[1.7] text-ink-muted sm:text-[15px]">
+                      {item.description}
+                    </p>
                   </div>
                 </button>
               );

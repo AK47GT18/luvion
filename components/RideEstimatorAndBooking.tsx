@@ -14,6 +14,7 @@ export function RideEstimatorAndBooking() {
   const [pickup, setPickup] = useState("");
   const [dropoff, setDropoff] = useState("");
   const [when, setWhen] = useState("");
+  const [swapped, setSwapped] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [shaking, setShaking] = useState<Record<string, boolean>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
@@ -51,7 +52,7 @@ export function RideEstimatorAndBooking() {
     const invalid: string[] = [];
 
     if (!NAME_REGEX.test(name.trim())) {
-      nextErrors.name = "Enter your name (letters only).";
+      nextErrors.name = "Enter your full name (letters only).";
       invalid.push("name");
     }
     if (!PHONE_REGEX.test(phone.trim()) || phone.replace(/\D/g, "").length < 7) {
@@ -69,6 +70,10 @@ export function RideEstimatorAndBooking() {
     if (when.trim().length < 2) {
       nextErrors.when = "Enter your preferred pickup time.";
       invalid.push("when");
+    }
+    if (!Number.isFinite(distanceKm) || distanceKm < 1 || distanceKm > 200) {
+      nextErrors.distance = "Enter a valid distance between 1 and 200 km.";
+      invalid.push("distance");
     }
 
     if (invalid.length > 0) {
@@ -102,75 +107,35 @@ export function RideEstimatorAndBooking() {
     }, 400);
   };
 
+  const inputClass =
+    "underline-input w-full bg-transparent border-0 border-b border-[#BDC8D1] px-0 py-2.5 text-[15px] leading-[24px] text-ink placeholder:text-[#3E484F]/60 transition-colors focus:border-primary aria-[invalid=true]:border-[#BA1A1A]";
+
   return (
-    <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
-      {/* Left: Dark Blueprint Fare Estimator Panel */}
-      <div className="relative overflow-hidden rounded-xl border border-white/10 bg-ink bg-grid-dark p-7 text-white sm:p-9 lg:col-span-5">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute left-3 top-3 h-3.5 w-3.5 border-l border-t border-white/25"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute right-3 top-3 h-3.5 w-3.5 border-r border-t border-white/25"
-        />
-
-        <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-4">
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
+    <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+      {/* Left: Clean Editorial Fare Estimator (No Box, Matching Contact Us Left Column) */}
+      <div className="flex flex-col justify-between gap-12 lg:col-span-5">
+        <div>
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-primary">
             Fare Estimator
-          </span>
-          <span className="font-mono text-xs text-white/70">
-            {RIDE_PRICING.rateDisplay}
-          </span>
-        </div>
-
-        <div className="mt-6">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/55">
-            Estimated Trip Fare
           </p>
           <p
+            key={formattedFare}
             aria-live="polite"
-            className="mt-1.5 font-heading text-4xl font-extrabold tracking-tight text-white tabular-nums sm:text-5xl"
+            className="animate-fare-pop mt-3 font-heading text-5xl font-semibold tracking-tight text-ink tabular-nums sm:text-6xl"
           >
             {formattedFare}
           </p>
-          <p className="mt-1.5 font-mono text-xs text-primary tabular-nums">
+          <p className="mt-2 font-mono text-xs text-ink-muted tabular-nums">
             {safeKm} km &times; {RIDE_PRICING.rateDisplay}
           </p>
-        </div>
 
-        {/* Quick distance chips */}
-        <div className="mt-7">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/65">
-            Quick Distance
-          </p>
-          <div className="mt-2.5 flex flex-wrap gap-2">
-            {QUICK_DISTANCES.map((km) => {
-              const active = safeKm === km;
-              return (
-                <button
-                  key={km}
-                  type="button"
-                  onClick={() => setDistanceKm(km)}
-                  className={`rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors ${
-                    active
-                      ? "bg-primary text-ink"
-                      : "border border-white/20 bg-white/5 text-white hover:bg-white/15"
-                  }`}
-                >
-                  {km} km
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Slider & Exact KM */}
-        <div className="mt-7 space-y-4">
-          <div>
-            <div className="flex items-center justify-between text-xs font-medium text-white/80">
-              <label htmlFor="ride-distance-range">Slide distance</label>
-              <span className="font-mono text-primary tabular-nums">{safeKm} km</span>
+          {/* Clean Distance Slider */}
+          <div className="mt-8 max-w-sm">
+            <div className="flex items-center justify-between text-xs font-medium text-ink-muted">
+              <label htmlFor="ride-distance-range">Adjust distance</label>
+              <span className="font-mono font-semibold text-primary tabular-nums">
+                {safeKm} km
+              </span>
             </div>
             <input
               id="ride-distance-range"
@@ -180,228 +145,288 @@ export function RideEstimatorAndBooking() {
               step={1}
               value={Math.min(40, safeKm)}
               onChange={(e) => setDistanceKm(Number(e.target.value))}
-              className="mt-2.5 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/20 accent-primary"
+              className="mt-3 h-1 w-full cursor-pointer appearance-none rounded-full bg-[#BDC8D1] accent-primary"
             />
-          </div>
-
-          <div>
-            <label
-              htmlFor="ride-distance-input"
-              className="block font-mono text-[11px] uppercase tracking-[0.12em] text-white/65"
-            >
-              Or enter exact km
-            </label>
-            <input
-              id="ride-distance-input"
-              type="text"
-              inputMode="numeric"
-              value={distanceKm === 0 ? "" : String(distanceKm)}
-              onChange={(e) => {
-                const digits = e.target.value.replace(/\D/g, "");
-                setDistanceKm(digits ? Math.min(200, Number(digits)) : 0);
-              }}
-              className="mt-1.5 w-full min-h-[46px] rounded-xl border border-white/20 bg-white/5 px-4 text-sm font-semibold text-white focus:border-primary focus:outline-none"
-            />
+            <div className="mt-4 flex flex-wrap items-center gap-4">
+              {QUICK_DISTANCES.map((km) => {
+                const active = safeKm === km;
+                return (
+                  <button
+                    key={km}
+                    type="button"
+                    onClick={() => setDistanceKm(km)}
+                    className={`border-b pb-0.5 font-mono text-xs transition-all duration-200 active:scale-[0.95] ${
+                      active
+                        ? "border-primary font-semibold text-primary"
+                        : "border-transparent text-ink-muted hover:text-ink"
+                    }`}
+                  >
+                    {km} km
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
-        <div className="mt-7 flex items-center gap-3.5 border-t border-white/10 pt-5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary font-heading text-xs font-bold text-ink">
-            V
-          </span>
-          <div className="text-xs">
-            <p className="font-semibold text-white">
-              Luvion Group &times; {RIDE_PRICING.partnerName}
+        {/* Bare 2x2 Summary Metadata (Matching Contact Us) */}
+        <div className="grid grid-cols-2 gap-x-8 gap-y-5 pt-4 lg:pt-12">
+          <div>
+            <p className="text-xs font-medium text-ink-muted">Published Rate</p>
+            <p className="mt-1 text-[15px] leading-[24px] text-ink">
+              {RIDE_PRICING.rateDisplay}
             </p>
-            <p className="text-white/60">
-              Mobility partnership across {RIDE_PRICING.serviceArea}
+          </div>
+          <div>
+            <p className="text-xs font-medium text-ink-muted">Partner</p>
+            <p className="mt-1 text-[15px] leading-[24px] text-ink">
+              {RIDE_PRICING.partnerName}
+            </p>
+          </div>
+          <div>
+            <p className="text-xs font-medium text-ink-muted">Service Area</p>
+            <p className="mt-1 text-[15px] leading-[24px] text-ink">
+              {RIDE_PRICING.serviceArea}
+            </p>
+          </div>
+          <div>
+            <p className="text-xs font-medium text-ink-muted">Dispatch</p>
+            <p className="mt-1 text-[15px] leading-[24px] text-ink">
+              WhatsApp Direct
             </p>
           </div>
         </div>
       </div>
 
-      {/* Right: Unified Floating-Label Booking Form */}
+      {/* Right: Clean Underline Booking Form (Matching ContactForm Lines) */}
       <div className="lg:col-span-7">
         <form
           ref={formRef}
           noValidate
           onSubmit={handleSubmit}
           aria-label="Book an electric ride"
-          className="rounded-xl border border-ink/12 bg-white p-6 sm:p-8"
+          className="flex flex-col gap-8"
         >
-          <div className="mb-6 border-b border-ink/10 pb-5">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
-              WhatsApp Booking
-            </span>
-            <h2 className="mt-1.5 font-heading text-2xl font-bold tracking-tight text-ink">
-              Book your electric ride
-            </h2>
-            <p className="mt-1.5 text-sm text-ink-muted">
-              Your trip estimate ({safeKm} km &bull; {formattedFare}) is
-              included automatically when WhatsApp opens.
-            </p>
+          {/* Row 1: Full Name | Phone / WhatsApp */}
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+            <div className={shaking.name ? "animate-shake" : ""}>
+              <label className="flex flex-col gap-1">
+                <span className="text-xs font-medium tracking-[0.2px] text-ink">
+                  Full Name <span aria-hidden="true">*</span>
+                </span>
+                <input
+                  id="ride-name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  placeholder="Chisomo Banda"
+                  value={name}
+                  aria-invalid={errors.name ? "true" : undefined}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    clearError("name");
+                  }}
+                  className={inputClass}
+                />
+              </label>
+              {errors.name && (
+                <p role="alert" className="mt-1 text-xs text-[#BA1A1A]">
+                  {errors.name}
+                </p>
+              )}
+            </div>
+
+            <div className={shaking.phone ? "animate-shake" : ""}>
+              <label className="flex flex-col gap-1">
+                <span className="text-xs font-medium tracking-[0.2px] text-ink">
+                  Phone / WhatsApp <span aria-hidden="true">*</span>
+                </span>
+                <input
+                  id="ride-phone"
+                  name="phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  required
+                  placeholder="+265 888 ..."
+                  value={phone}
+                  aria-invalid={errors.phone ? "true" : undefined}
+                  onChange={(e) => {
+                    setPhone(e.target.value);
+                    clearError("phone");
+                  }}
+                  className={inputClass}
+                />
+              </label>
+              {errors.phone && (
+                <p role="alert" className="mt-1 text-xs text-[#BA1A1A]">
+                  {errors.phone}
+                </p>
+              )}
+            </div>
           </div>
 
-          <div className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className={shaking.name ? "animate-shake" : ""}>
-                <div className="floating-group">
+          {/* Row 2: Pickup Location | Drop-off Destination + Swap */}
+          <div className="space-y-2">
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => {
+                  setPickup(dropoff);
+                  setDropoff(pickup);
+                  setSwapped((prev) => !prev);
+                }}
+                aria-label="Swap pickup and drop-off locations"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted transition-colors hover:text-primary active:scale-[0.96]"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`inline-block transition-transform duration-300 ${
+                    swapped ? "rotate-180" : "rotate-0"
+                  }`}
+                >
+                  &#8645;
+                </span>
+                <span>Swap locations</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+              <div className={shaking.pickup ? "animate-shake" : ""}>
+                <label className="flex flex-col gap-1">
+                  <span className="text-xs font-medium tracking-[0.2px] text-ink">
+                    Pickup Location <span aria-hidden="true">*</span>
+                  </span>
                   <input
-                    id="ride-name"
-                    name="name"
+                    id="ride-pickup"
+                    name="pickup"
                     type="text"
-                    placeholder=" "
-                    autoComplete="name"
                     required
-                    value={name}
-                    aria-invalid={errors.name ? "true" : undefined}
+                    placeholder="Area 33, Lilongwe"
+                    value={pickup}
+                    aria-invalid={errors.pickup ? "true" : undefined}
                     onChange={(e) => {
-                      setName(e.target.value);
-                      clearError("name");
+                      setPickup(e.target.value);
+                      clearError("pickup");
                     }}
-                    className="floating-input"
+                    className={inputClass}
                   />
-                  <label htmlFor="ride-name" className="floating-label">
-                    Full name <span aria-hidden="true">*</span>
-                  </label>
-                </div>
-                {errors.name && (
-                  <p role="alert" className="mt-1.5 text-xs font-medium text-[#b91c1c]">
-                    {errors.name}
+                </label>
+                {errors.pickup && (
+                  <p role="alert" className="mt-1 text-xs text-[#BA1A1A]">
+                    {errors.pickup}
                   </p>
                 )}
               </div>
 
-              <div className={shaking.phone ? "animate-shake" : ""}>
-                <div className="floating-group">
+              <div className={shaking.dropoff ? "animate-shake" : ""}>
+                <label className="flex flex-col gap-1">
+                  <span className="text-xs font-medium tracking-[0.2px] text-ink">
+                    Drop-off Destination <span aria-hidden="true">*</span>
+                  </span>
                   <input
-                    id="ride-phone"
-                    name="phone"
-                    type="tel"
-                    inputMode="tel"
-                    placeholder=" "
-                    autoComplete="tel"
+                    id="ride-dropoff"
+                    name="dropoff"
+                    type="text"
                     required
-                    value={phone}
-                    aria-invalid={errors.phone ? "true" : undefined}
+                    placeholder="City Centre, Lilongwe"
+                    value={dropoff}
+                    aria-invalid={errors.dropoff ? "true" : undefined}
                     onChange={(e) => {
-                      setPhone(e.target.value);
-                      clearError("phone");
+                      setDropoff(e.target.value);
+                      clearError("dropoff");
                     }}
-                    className="floating-input"
+                    className={inputClass}
                   />
-                  <label htmlFor="ride-phone" className="floating-label">
-                    Phone / WhatsApp <span aria-hidden="true">*</span>
-                  </label>
-                </div>
-                {errors.phone && (
-                  <p role="alert" className="mt-1.5 text-xs font-medium text-[#b91c1c]">
-                    {errors.phone}
+                </label>
+                {errors.dropoff && (
+                  <p role="alert" className="mt-1 text-xs text-[#BA1A1A]">
+                    {errors.dropoff}
                   </p>
                 )}
               </div>
             </div>
+          </div>
 
-            <div className={shaking.pickup ? "animate-shake" : ""}>
-              <div className="floating-group">
-                <input
-                  id="ride-pickup"
-                  name="pickup"
-                  type="text"
-                  placeholder=" "
-                  required
-                  value={pickup}
-                  aria-invalid={errors.pickup ? "true" : undefined}
-                  onChange={(e) => {
-                    setPickup(e.target.value);
-                    clearError("pickup");
-                  }}
-                  className="floating-input"
-                />
-                <label htmlFor="ride-pickup" className="floating-label">
-                  Pickup location in Lilongwe <span aria-hidden="true">*</span>
-                </label>
-              </div>
-              {errors.pickup && (
-                <p role="alert" className="mt-1.5 text-xs font-medium text-[#b91c1c]">
-                  {errors.pickup}
-                </p>
-              )}
-            </div>
-
-            <div className={shaking.dropoff ? "animate-shake" : ""}>
-              <div className="floating-group">
-                <input
-                  id="ride-dropoff"
-                  name="dropoff"
-                  type="text"
-                  placeholder=" "
-                  required
-                  value={dropoff}
-                  aria-invalid={errors.dropoff ? "true" : undefined}
-                  onChange={(e) => {
-                    setDropoff(e.target.value);
-                    clearError("dropoff");
-                  }}
-                  className="floating-input"
-                />
-                <label htmlFor="ride-dropoff" className="floating-label">
-                  Drop-off destination in Lilongwe <span aria-hidden="true">*</span>
-                </label>
-              </div>
-              {errors.dropoff && (
-                <p role="alert" className="mt-1.5 text-xs font-medium text-[#b91c1c]">
-                  {errors.dropoff}
-                </p>
-              )}
-            </div>
-
+          {/* Row 3: Preferred Pickup Time | Distance (km) */}
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
             <div className={shaking.when ? "animate-shake" : ""}>
-              <div className="floating-group">
+              <label className="flex flex-col gap-1">
+                <span className="text-xs font-medium tracking-[0.2px] text-ink">
+                  Preferred Pickup Time <span aria-hidden="true">*</span>
+                </span>
                 <input
                   id="ride-when"
                   name="when"
                   type="text"
-                  placeholder=" "
                   required
+                  placeholder="Now, or 2:30 PM"
                   value={when}
                   aria-invalid={errors.when ? "true" : undefined}
                   onChange={(e) => {
                     setWhen(e.target.value);
                     clearError("when");
                   }}
-                  className="floating-input"
+                  className={inputClass}
                 />
-                <label htmlFor="ride-when" className="floating-label">
-                  Preferred pickup time (e.g. Now, or 2:30 PM) <span aria-hidden="true">*</span>
-                </label>
-              </div>
+              </label>
               {errors.when && (
-                <p role="alert" className="mt-1.5 text-xs font-medium text-[#b91c1c]">
+                <p role="alert" className="mt-1 text-xs text-[#BA1A1A]">
                   {errors.when}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label className="flex flex-col gap-1">
+                <span className="text-xs font-medium tracking-[0.2px] text-ink">
+                  Estimated Distance (km) <span aria-hidden="true">*</span>
+                </span>
+                <input
+                  id="ride-distance-input"
+                  name="distance"
+                  type="text"
+                  inputMode="numeric"
+                  required
+                  placeholder="5"
+                  value={distanceKm === 0 ? "" : String(distanceKm)}
+                  aria-invalid={errors.distance ? "true" : undefined}
+                  onChange={(e) => {
+                    const digits = e.target.value.replace(/\D/g, "");
+                    setDistanceKm(digits ? Math.min(200, Number(digits)) : 0);
+                    clearError("distance");
+                  }}
+                  className={inputClass}
+                />
+              </label>
+              {errors.distance && (
+                <p role="alert" className="mt-1 text-xs text-[#BA1A1A]">
+                  {errors.distance}
                 </p>
               )}
             </div>
           </div>
 
-          <div className="mt-6 space-y-3">
+          {/* Submit Row — Bright Blue CTA matching ContactForm */}
+          <div className="flex flex-col gap-3 pt-2">
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="group flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-full bg-primary px-6 py-3 text-sm font-bold text-ink transition-all duration-200 hover:bg-primary-hover active:scale-[0.98] disabled:opacity-80"
+              className="roll-group inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-[8px] bg-primary px-6 py-3.5 text-sm font-medium text-white transition-all duration-200 hover:bg-primary-hover active:scale-[0.99] disabled:opacity-70"
             >
               {status === "submitting" && (
                 <>
                   <span
                     aria-hidden="true"
-                    className="h-4 w-4 animate-spin rounded-full border-2 border-ink/30 border-t-ink"
+                    className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
                   />
-                  <span>Preparing WhatsApp...</span>
+                  <span>Opening WhatsApp...</span>
                 </>
               )}
               {status === "success" && (
                 <>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path
                       d="M5 13L9 17L19 7"
                       stroke="currentColor"
@@ -411,53 +436,51 @@ export function RideEstimatorAndBooking() {
                       className="animate-check-draw"
                     />
                   </svg>
-                  <span>WhatsApp Ready</span>
+                  <span>Ride Request Ready on WhatsApp</span>
                 </>
               )}
               {status === "idle" && (
                 <>
-                  <span>Book ride on WhatsApp</span>
+                  <span>Book Ride ({formattedFare})</span>
                   <svg
-                    width="15"
-                    height="15"
                     viewBox="0 0 16 16"
                     fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                     aria-hidden="true"
-                    className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="arrow-turn h-3.5 w-3.5 shrink-0"
                   >
-                    <path
-                      d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
-                      stroke="currentColor"
-                      strokeWidth="1.75"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
+                    <path d="M4.5 11.5L11.5 4.5" />
+                    <path d="M5.5 4.5H11.5V10.5" />
                   </svg>
                 </>
               )}
             </button>
 
-            {status === "success" && waLink && (
-              <div
-                role="status"
-                aria-live="polite"
-                className="rounded-xl border border-primary/40 bg-ice p-3.5 text-center text-sm text-ink"
-              >
-                <p className="font-medium">
-                  Your trip estimate ({safeKm} km &bull; {formattedFare}) is
-                  pre-filled for WhatsApp.
-                </p>
-                <a
-                  href={waLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 inline-block font-bold text-accent underline underline-offset-4 hover:text-ink"
-                >
-                  Open WhatsApp now if it didn&apos;t launch
-                </a>
-              </div>
-            )}
+            <span className="font-mono text-xs text-ink-muted">
+              Opens WhatsApp with your trip details
+            </span>
           </div>
+
+          {status === "success" && waLink && (
+            <div
+              role="status"
+              className="border-t border-border-subtle pt-4 text-sm text-ink"
+            >
+              Your ride request ({safeKm} km &bull; {formattedFare}) is ready on
+              WhatsApp.{" "}
+              <a
+                href={waLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary underline underline-offset-4"
+              >
+                Open WhatsApp again &rarr;
+              </a>
+            </div>
+          )}
         </form>
       </div>
     </div>

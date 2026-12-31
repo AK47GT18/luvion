@@ -3,17 +3,29 @@ import Link from "next/link";
 import { Reveal, WordReveal } from "@/components/Reveal";
 import { ContactForm } from "@/components/ContactForm";
 import { ContactFaq } from "@/components/ContactFaq";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, localBusinessJsonLd } from "@/lib/seo";
 import { LUVION_CONTACT } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact Luvion | Lilongwe, Malawi",
   description:
-    "Visit Luvion Group in Area 33, near Kamuzu Central Hospital Roundabout (opposite KUHeS side), Lilongwe, or message us on WhatsApp at +265 888 26 15 03.",
+    "Contact Luvion about electric motorcycles, ownership, Kabaza management, and Vroom rides. Visit our Area 33 showroom in Lilongwe or message +265 888 26 15 03.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
     <div className="bg-[#F5FAFF] pt-24 text-ink">
+      <JsonLd
+        data={[
+          localBusinessJsonLd(),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Contact", path: "/contact" },
+          ]),
+        ]}
+      />
       {/* 1. Editorial Intro Header */}
       <section className="mx-auto max-w-[1280px] px-4 pt-6 pb-8 md:px-8">
         <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">

@@ -14,8 +14,8 @@ export function LuvionLogoMark({
   className?: string;
 }) {
   const isLight = tone === "light";
-  const mainColor = isLight ? "#FFFFFF" : "#003B8E";
-  const wingColor = isLight ? "#5BB8F5" : "#003B8E";
+  const mainColor = isLight ? "#FFFFFF" : "#151312";
+  const wingColor = isLight ? "#A2A8D6" : "#4B5AB2";
 
   return (
     <svg
@@ -42,7 +42,7 @@ export function LuvionLogoMark({
         y="78"
         textAnchor="middle"
         fill={mainColor}
-        fontFamily="var(--font-sora), Sora, system-ui, sans-serif"
+        fontFamily="var(--font-sans), Inter, system-ui, sans-serif"
         fontSize="52"
         fontWeight="800"
         letterSpacing="6.5"
@@ -58,7 +58,7 @@ export function LuvionLogoMark({
         y="106.5"
         textAnchor="middle"
         fill={mainColor}
-        fontFamily="var(--font-manrope), Manrope, system-ui, sans-serif"
+        fontFamily="var(--font-sans), Inter, system-ui, sans-serif"
         fontSize="13.5"
         fontWeight="700"
         letterSpacing="5"

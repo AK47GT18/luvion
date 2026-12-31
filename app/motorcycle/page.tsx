@@ -3,12 +3,15 @@ import Link from "next/link";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { Reveal, WordReveal } from "@/components/Reveal";
 import { MotorcycleOrderForm } from "@/components/MotorcycleOrderForm";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, productTailiJsonLd } from "@/lib/seo";
 import { MOTORCYCLE_SPECS } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Electric Motorcycle",
+  title: "Taili Electric Motorcycle in Malawi",
   description:
-    "Luvion Electric Motorcycle — MK4,500,000. 100% electric, 80 km/h top speed, up to 120 km per charge, 6–7 hour overnight charge. Includes helmet, raincoat, and charger.",
+    "Explore the Taili electric motorcycle by Luvion in Lilongwe, Malawi. Discover its 72V features, specifications, 6–7 hour overnight charging, and MK4,500,000 ownership package.",
+  alternates: { canonical: "/motorcycle" },
 };
 
 const SPEC_ITEMS = [
@@ -57,7 +60,10 @@ function KitIcon({ index }: { index: number }) {
   }
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+      <path d="M12 22v-5" />
+      <path d="M9 8V2" />
+      <path d="M15 8V2" />
+      <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" />
     </svg>
   );
 }
@@ -65,6 +71,16 @@ function KitIcon({ index }: { index: number }) {
 export default function MotorcyclePage() {
   return (
     <div className="pt-16">
+      <JsonLd
+        data={[
+          productTailiJsonLd(),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+            { name: "Taili Electric Motorcycle", path: "/motorcycle" },
+          ]),
+        ]}
+      />
       {/* 1. Architectural Hero Split */}
       <section className="border-b border-ink/10 bg-white bg-grid-light py-16 sm:py-24">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">

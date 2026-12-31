@@ -107,7 +107,7 @@ export function Header() {
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-10">
           <LogoPlaceholder tone={solid ? "dark" : "light"} />
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation — Clean Editorial Text Links */}
           <nav
             aria-label="Primary navigation"
             className="hidden items-center gap-8 lg:flex"
