@@ -18,7 +18,6 @@ const MOBILE_NAV_LINKS = [
   { href: "/services", label: "Services" },
   { href: "/motorcycle", label: "Electric Motorcycle" },
   { href: "/kabaza-management", label: "Kabaza Management" },
-  { href: "/book-a-ride", label: "Book a Ride" },
   { href: "/contact", label: "Contact Us" },
 ];
 
@@ -205,42 +204,41 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer — Clean Editorial Menu (No Numbers, No Duplicates) */}
       <div
         id="mobile-nav-drawer"
         hidden={!menuOpen}
-        className={`border-b border-ink/10 bg-white px-5 pb-6 pt-3 shadow-lg transition-all duration-200 lg:hidden ${
+        className={`border-b border-border-subtle bg-white/98 px-6 pb-7 pt-4 shadow-xl backdrop-blur-md transition-all duration-250 lg:hidden ${
           menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
         <nav
           aria-label="Mobile navigation"
-          className="divide-y divide-ink/10 border-t border-ink/10"
+          className="divide-y divide-border-subtle border-y border-border-subtle"
         >
-          {MOBILE_NAV_LINKS.map((item, idx) => {
+          {MOBILE_NAV_LINKS.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-[48px] items-center justify-between py-2.5 text-sm font-semibold transition-colors duration-150 ${
-                  active ? "text-accent" : "text-ink hover:text-accent"
+                className={`group flex min-h-[52px] items-center justify-between py-3 text-base font-medium tracking-tight transition-colors duration-200 ${
+                  active
+                    ? "border-l-2 border-primary pl-3 font-semibold text-primary"
+                    : "text-ink hover:text-primary"
                 }`}
               >
-                <span className="flex items-center gap-3">
-                  <span className="font-mono text-[11px] text-ink-muted tabular-nums">
-                    0{idx + 1}
-                  </span>
-                  <span>{item.label}</span>
-                </span>
+                <span>{item.label}</span>
                 <svg
-                  width="14"
-                  height="14"
+                  width="15"
+                  height="15"
                   viewBox="0 0 16 16"
                   fill="none"
                   aria-hidden="true"
-                  className="text-ink-muted"
+                  className={`transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                    active ? "text-primary" : "text-ink-muted"
+                  }`}
                 >
                   <path
                     d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
@@ -255,18 +253,27 @@ export function Header() {
           })}
         </nav>
 
-        <div className="mt-4 flex flex-col gap-2.5">
-          <Link
-            href="/motorcycle"
-            className="flex min-h-[46px] items-center justify-center rounded-[8px] border border-ink/20 bg-white px-5 text-sm font-medium text-ink transition-colors hover:bg-soft active:scale-[0.98]"
-          >
-            Own a bike
-          </Link>
+        <div className="mt-5">
           <Link
             href="/book-a-ride"
-            className="flex min-h-[46px] items-center justify-center rounded-[8px] bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary-hover active:scale-[0.98]"
+            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[8px] bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary-hover active:scale-[0.98]"
           >
-            Book a ride
+            <span>Book a Ride</span>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </Link>
         </div>
       </div>
