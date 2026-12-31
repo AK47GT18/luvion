@@ -109,8 +109,8 @@ const ESSENTIALS_ROW = [
 export default function AboutPage() {
   return (
     <div className="bg-white text-ink">
-      {/* 1. Full-Bleed Editorial Sub-Hero */}
-      <section className="relative flex min-h-[64svh] w-full items-end overflow-hidden bg-ink pt-28 pb-14 md:pb-20">
+      {/* 1. Full-Bleed Editorial Sub-Hero (Bright Blue Backdrop + Light Blue Text) */}
+      <section className="relative flex min-h-[64svh] w-full items-end overflow-hidden bg-primary pt-28 pb-14 md:pb-20">
         <PhotoPlaceholder
           src="/images/taili-hero-hd.jpg"
           priority
@@ -123,13 +123,13 @@ export default function AboutPage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#0B1B2B]/90 via-[#0B1B2B]/45 to-[#0B1B2B]/50"
+          className="absolute inset-0 bg-gradient-to-t from-[#4B5AB2]/95 via-[#4B5AB2]/70 to-[#151312]/55"
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-[1360px] px-5 md:px-8">
+        <div className="relative z-10 mx-auto w-full max-w-[1320px] px-5 md:px-10">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-primary">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-lilac">
                 About Us &bull; {LUVION_CONTACT.city}
               </p>
               <h1 className="type-h1-page mt-3 text-white">
@@ -138,7 +138,7 @@ export default function AboutPage() {
                   baseDelay={30}
                   stepDelay={55}
                 />{" "}
-                <span className="text-white/75">
+                <span className="italic text-sky-text">
                   <WordReveal
                     text="built for Lilongwe."
                     baseDelay={180}
@@ -149,7 +149,7 @@ export default function AboutPage() {
             </div>
 
             <div className="flex flex-col items-start gap-5 md:items-end">
-              <p className="max-w-sm text-sm leading-relaxed text-white/85 md:text-right">
+              <p className="max-w-sm text-sm leading-relaxed text-sky-text md:text-right">
                 At {LUVION_CONTACT.company}, we replace noisy petrol trips and
                 fuel queues with quiet 72V electric motorcycles, Kabaza
                 Management, and {RIDE_PRICING.partnerName} city rides.
@@ -185,25 +185,25 @@ export default function AboutPage() {
         </Reveal>
       </section>
 
-      {/* 3. Editorial Mission Statement */}
-      <section className="mx-auto w-full max-w-[1360px] px-5 py-14 md:px-8 md:py-20">
+      {/* 3. Editorial Mission Statement (Bright Blue Ground + Light Blue Text) */}
+      <section className="mx-auto w-full max-w-[1320px] px-5 py-16 md:px-10 md:py-24">
         <Reveal>
-          <div className="rounded-3xl bg-soft p-8 md:p-14">
+          <div className="rounded-[10px] bg-primary p-8 md:p-14">
             <div className="mx-auto max-w-4xl space-y-6">
-              <blockquote className="type-statement text-ink">
+              <blockquote className="type-statement text-white">
                 “Our mission is to make fuel-free electric mobility practical
                 for every rider in Lilongwe —{" "}
-                <span className="text-ink-muted">
+                <span className="text-sky-text">
                   combining dependable 72V range, transparent pricing, and
                   hands-on local support
                 </span>{" "}
                 from our Area 33 hub.”
               </blockquote>
               <div className="pt-2">
-                <p className="text-base font-semibold text-ink">
+                <p className="text-base font-semibold text-white">
                   {LUVION_CONTACT.company}
                 </p>
-                <p className="text-sm text-ink-muted">
+                <p className="text-sm text-lilac">
                   {LUVION_CONTACT.address} &middot; {LUVION_CONTACT.city}
                 </p>
               </div>
@@ -213,12 +213,12 @@ export default function AboutPage() {
       </section>
 
       {/* 4. Three Pillars of Luvion */}
-      <section className="mx-auto w-full max-w-[1360px] px-5 py-10 md:px-8 md:py-16">
+      <section className="mx-auto w-full max-w-[1320px] px-5 py-10 md:px-10 md:py-16">
         <Reveal>
           <div className="mb-10 space-y-3">
             <h2 className="type-h2 text-ink">
               Three pillars{" "}
-              <span className="text-ink-muted">of our mobility hub.</span>
+              <span className="italic text-ink-muted">of our mobility hub.</span>
             </h2>
           </div>
         </Reveal>
@@ -226,7 +226,7 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {PILLARS.map((pillar, idx) => (
             <Reveal key={pillar.index} delay={idx * 80}>
-              <div className="editorial-card group flex h-full flex-col justify-between gap-10 rounded-3xl border border-border-subtle bg-white p-8 hover:border-ink/40 hover:bg-soft/60">
+              <div className="editorial-card group flex h-full flex-col justify-between gap-10 rounded-[10px] border border-border-subtle bg-white p-8 hover:border-ink/40 hover:bg-soft/60">
                 <div className="flex items-center justify-between border-b border-border-subtle pb-5">
                   <span className="font-mono text-2xl font-semibold tracking-tight text-ink tabular-nums">
                     {pillar.index}
@@ -251,7 +251,7 @@ export default function AboutPage() {
       </section>
 
       {/* 5. Our Story + Staggered Photos & 5-Row Spec Timeline */}
-      <section className="mx-auto w-full max-w-[1360px] px-5 py-16 md:px-8 md:py-24">
+      <section className="mx-auto w-full max-w-[1320px] px-5 py-16 md:px-10 md:py-24">
         <Reveal>
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
@@ -260,11 +260,11 @@ export default function AboutPage() {
               </p>
               <h2 className="type-h2 mt-3 text-ink">
                 Built for daily{" "}
-                <span className="text-ink-muted">Lilongwe roads.</span>
+                <span className="italic text-ink-muted">Lilongwe roads.</span>
               </h2>
 
               <div className="mt-8 grid grid-cols-12 items-end gap-4">
-                <div className="group col-span-7 overflow-hidden rounded-3xl bg-ice">
+                <div className="group col-span-7 overflow-hidden rounded-[10px] bg-ice">
                   <PhotoPlaceholder
                     src="/images/taili-silver.jpg"
                     sizes="(max-width: 1024px) 60vw, 24vw"
@@ -275,7 +275,7 @@ export default function AboutPage() {
                     className="rounded-none"
                   />
                 </div>
-                <div className="group col-span-5 overflow-hidden rounded-3xl bg-ice">
+                <div className="group col-span-5 overflow-hidden rounded-[10px] bg-ice">
                   <PhotoPlaceholder
                     src="/images/taili-orca.jpg"
                     sizes="(max-width: 1024px) 40vw, 18vw"
@@ -310,13 +310,13 @@ export default function AboutPage() {
 
       {/* 6. Four Clear Essentials Showcase */}
       <section className="border-t border-border-subtle bg-soft/60 py-16 md:py-24">
-        <div className="mx-auto w-full max-w-[1360px] px-5 md:px-8">
+        <div className="mx-auto w-full max-w-[1320px] px-5 md:px-10">
           <Reveal>
             <div className="mb-10 grid grid-cols-1 items-end gap-6 md:grid-cols-12">
               <div className="md:col-span-7">
                 <h2 className="type-h2 text-ink">
                   Built around four{" "}
-                  <span className="text-ink-muted">clear essentials.</span>
+                  <span className="italic text-ink-muted">clear essentials.</span>
                 </h2>
               </div>
               <div className="md:col-span-5">
@@ -332,10 +332,10 @@ export default function AboutPage() {
                 <Link
                   key={item.title}
                   href={item.href}
-                  className="editorial-card group flex flex-col gap-4 rounded-3xl border border-border-subtle bg-white p-4 hover:border-ink/30"
+                  className="editorial-card group flex flex-col gap-4 rounded-[10px] border border-border-subtle bg-white p-4 hover:border-ink/30"
                 >
                   <div
-                    className={`aspect-square overflow-hidden rounded-2xl ${item.bgClass}`}
+                    className={`aspect-square overflow-hidden rounded-[8px] ${item.bgClass}`}
                   >
                     <PhotoPlaceholder
                       src={item.src}
@@ -407,8 +407,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 8. Full-Bleed Editorial CTA Banner */}
-      <section className="relative flex min-h-[380px] w-full items-center overflow-hidden bg-ink px-5 py-20 md:px-8">
+      {/* 8. Full-Bleed Editorial CTA Banner (Bright Blue Backdrop + Light Blue Text) */}
+      <section className="relative flex min-h-[380px] w-full items-center overflow-hidden bg-primary px-5 py-20 md:px-8">
         <PhotoPlaceholder
           src="/images/taili-phoenix.jpg"
           sizes="100vw"
@@ -419,12 +419,12 @@ export default function AboutPage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#0B1B2B]/92 via-[#0B1B2B]/78 to-[#0B1B2B]/45"
+          className="absolute inset-0 bg-gradient-to-r from-[#4B5AB2]/95 via-[#4B5AB2]/82 to-[#151312]/55"
         />
 
         <div className="relative z-10 mx-auto flex w-full max-w-[1360px] flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-xl">
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-primary">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-lilac">
               {LUVION_CONTACT.slogan}
             </p>
             <h2 className="type-h2 mt-3 text-white">
@@ -433,7 +433,7 @@ export default function AboutPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
-            <RollButton href="/contact" label="Get in Touch" variant="primary" />
+            <RollButton href="/contact" label="Get in Touch" variant="light" />
             <RollButton
               href={buildWhatsAppUrl(
                 "Hello Luvion Group, I would like to visit your Area 33 showroom or learn more."

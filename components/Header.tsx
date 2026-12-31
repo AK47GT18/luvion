@@ -99,8 +99,8 @@ export function Header() {
         className={`transition-colors duration-250 ${
           solid
             ? isContact
-              ? "bg-[#F5FAFF] text-ink"
-              : "border-b border-ink/10 bg-white/95 text-ink backdrop-blur-md"
+              ? "bg-soft text-ink"
+              : "border-b border-border-subtle bg-white/95 text-ink backdrop-blur-md"
             : "bg-transparent text-white"
         }`}
       >
@@ -134,7 +134,7 @@ export function Header() {
                   <span
                     aria-hidden="true"
                     className={`nav-link-line h-px ${
-                      solid ? "bg-accent" : "bg-primary"
+                      solid ? "bg-primary" : "bg-lilac"
                     }`}
                   />
                 </Link>
@@ -146,7 +146,7 @@ export function Header() {
           <div className="flex items-center gap-3">
             <Link
               href="/book-a-ride"
-              className="roll-group hidden items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-primary-hover active:scale-[0.97] sm:inline-flex"
+              className="roll-group hidden items-center gap-2 rounded-[8px] bg-primary px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-primary-hover active:scale-[0.98] sm:inline-flex"
             >
               <span className="roll-track">
                 <span>Book a ride</span>
@@ -258,13 +258,13 @@ export function Header() {
         <div className="mt-4 flex flex-col gap-2.5">
           <Link
             href="/motorcycle"
-            className="flex min-h-[46px] items-center justify-center rounded-full border border-ink/20 bg-soft px-5 text-sm font-bold text-ink transition-transform active:scale-[0.98]"
+            className="flex min-h-[46px] items-center justify-center rounded-[8px] border border-ink/20 bg-white px-5 text-sm font-medium text-ink transition-colors hover:bg-soft active:scale-[0.98]"
           >
             Own a bike
           </Link>
           <Link
             href="/book-a-ride"
-            className="flex min-h-[46px] items-center justify-center rounded-full bg-primary px-5 text-sm font-bold text-ink transition-transform active:scale-[0.98]"
+            className="flex min-h-[46px] items-center justify-center rounded-[8px] bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary-hover active:scale-[0.98]"
           >
             Book a ride
           </Link>

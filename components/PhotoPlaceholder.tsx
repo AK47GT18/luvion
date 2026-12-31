@@ -29,34 +29,34 @@ const VARIANT_STYLES: Record<
   { bg: string; gridColor: string; accentColor: string }
 > = {
   hero: {
-    bg: "from-[#0B1B2B] via-[#0B5C99] to-[#2782C4]",
+    bg: "from-[#151312] via-[#4B5AB2] to-[#3D4B9B]",
     gridColor: "rgba(255,255,255,0.08)",
-    accentColor: "#5BB8F5",
+    accentColor: "#A2A8D6",
   },
   motorcycle: {
-    bg: "from-[#EEF7FF] via-[#D8EEFE] to-[#BEE3FC]",
-    gridColor: "rgba(11,92,153,0.08)",
-    accentColor: "#0B5C99",
+    bg: "from-[#EAEDF8] via-[#DCE1F4] to-[#C8D0EE]",
+    gridColor: "rgba(75,90,178,0.08)",
+    accentColor: "#4B5AB2",
   },
   kit: {
-    bg: "from-[#F6FBFF] via-[#E5F3FE] to-[#D4ECFC]",
-    gridColor: "rgba(11,92,153,0.07)",
-    accentColor: "#0B5C99",
+    bg: "from-[#FFFFFF] via-[#EAEDF8] to-[#DCE1F4]",
+    gridColor: "rgba(75,90,178,0.07)",
+    accentColor: "#4B5AB2",
   },
   kabaza: {
-    bg: "from-[#0B5C99] via-[#136EB3] to-[#2C8AD0]",
+    bg: "from-[#4B5AB2] via-[#3D4B9B] to-[#2F3B82]",
     gridColor: "rgba(255,255,255,0.09)",
-    accentColor: "#5BB8F5",
+    accentColor: "#A2A8D6",
   },
   ride: {
-    bg: "from-[#E8F5FF] via-[#CDE9FD] to-[#A6DAFB]",
-    gridColor: "rgba(11,27,43,0.07)",
-    accentColor: "#0B5C99",
+    bg: "from-[#EAEDF8] via-[#D7DCFA] to-[#A2A8D6]",
+    gridColor: "rgba(21,19,18,0.07)",
+    accentColor: "#4B5AB2",
   },
   location: {
-    bg: "from-[#EEF7FF] via-[#DDEFFE] to-[#C8E6FD]",
-    gridColor: "rgba(11,92,153,0.08)",
-    accentColor: "#0B5C99",
+    bg: "from-[#EAEDF8] via-[#DCE1F4] to-[#C8D0EE]",
+    gridColor: "rgba(75,90,178,0.08)",
+    accentColor: "#4B5AB2",
   },
 };
 

@@ -15,21 +15,21 @@ export function HomeShowcaseTabs() {
     <div>
       <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+          <p className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.2em] text-primary">
             Flagship Model
           </p>
-          <h2 className="font-heading text-3xl font-semibold leading-tight tracking-tight text-ink lg:text-5xl">
-            Meet the Taili Electric
+          <h2 className="type-h2 text-ink">
+            Meet the <span className="italic text-primary">Taili Electric</span>
           </h2>
         </div>
 
-        <div className="inline-flex self-start rounded-full border border-ink/10 bg-[#F7F8FA] p-1">
+        <div className="inline-flex self-start rounded-[8px] border border-border-subtle bg-white p-1">
           <button
             type="button"
             onClick={() => setMode("own")}
-            className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors duration-150 ${
+            className={`rounded-[6px] px-5 py-2 text-sm font-medium transition-colors duration-150 ${
               mode === "own"
-                ? "bg-primary text-ink shadow-xs"
+                ? "bg-primary text-white shadow-xs"
                 : "text-ink-muted hover:text-ink"
             }`}
           >
@@ -38,9 +38,9 @@ export function HomeShowcaseTabs() {
           <button
             type="button"
             onClick={() => setMode("kabaza")}
-            className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors duration-150 ${
+            className={`rounded-[6px] px-5 py-2 text-sm font-medium transition-colors duration-150 ${
               mode === "kabaza"
-                ? "bg-primary text-ink shadow-xs"
+                ? "bg-primary text-white shadow-xs"
                 : "text-ink-muted hover:text-ink"
             }`}
           >
@@ -52,7 +52,7 @@ export function HomeShowcaseTabs() {
       <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
         {/* Left: Studio Stage + 4 Core Numbers */}
         <div className="flex flex-col justify-between gap-6 lg:col-span-6">
-          <div className="group aspect-[4/3] overflow-hidden rounded-2xl bg-[#F7F8FA] p-6">
+          <div className="group aspect-[4/3] overflow-hidden rounded-[10px] border border-border-subtle bg-white p-6">
             <PhotoPlaceholder
               src="/images/taili-cutout.png"
               fit="contain"
@@ -96,10 +96,10 @@ export function HomeShowcaseTabs() {
         {/* Right: Mode Panel (Zero Repeated Stats) */}
         <div id="ride-estimator" className="flex flex-col lg:col-span-6">
           {mode === "own" ? (
-            <div className="flex h-full flex-col justify-between gap-6 rounded-2xl bg-[#F7F8FA] p-6 md:p-8">
+            <div className="flex h-full flex-col justify-between gap-6 rounded-[10px] border border-border-subtle bg-white p-6 md:p-8">
               <div className="flex flex-col gap-4">
-                <div className="flex items-center justify-between gap-4 border-b border-ink/10 pb-4">
-                  <span className="rounded-full bg-[#EEF7FF] px-3.5 py-1 text-xs font-semibold text-accent">
+                <div className="flex items-center justify-between gap-4 border-b border-border-subtle pb-4">
+                  <span className="rounded-[6px] bg-primary px-3 py-1 text-xs font-semibold text-white">
                     Complete Package
                   </span>
                   <span className="font-heading text-xl font-bold text-ink tabular-nums">

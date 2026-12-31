@@ -2,14 +2,16 @@
 
 :root {
   --bg: #ffffff;
-  --soft: #f5f7fa;
-  --ice: #eef7ff;
-  --primary: #5bb8f5;
-  --primary-hover: #46aae9;
-  --accent: #0b5c99;
-  --ink: #0b1b2b;
-  --ink-muted: #4b5e71;
-  --border-subtle: #e2e8f0;
+  --soft: #eaedf8;
+  --ice: #eaedf8;
+  --primary: #4b5ab2;
+  --primary-hover: #3d4b9b;
+  --accent: #4b5ab2;
+  --lilac: #a2a8d6;
+  --sky-text: #d7dcfa;
+  --ink: #151312;
+  --ink-muted: #5a5755;
+  --border-subtle: #d8ddf0;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 0.28s;
   --duration-med: 0.55s;
@@ -24,13 +26,15 @@
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-accent: var(--accent);
+  --color-lilac: var(--lilac);
+  --color-sky-text: var(--sky-text);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-border-subtle: var(--border-subtle);
-  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
-  --font-heading: var(--font-sora), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-instrument-serif), Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-editorial: var(--font-sora), system-ui, -apple-system, sans-serif;
+  --font-editorial: var(--font-instrument-serif), Georgia, serif;
 }
 
 html {
@@ -53,11 +57,16 @@ body {
 
 h1,
 h2,
+.font-editorial {
+  font-family: var(--font-editorial);
+  letter-spacing: -0.02em;
+}
+
 h3,
 h4,
 .font-heading {
-  font-family: var(--font-heading);
-  letter-spacing: -0.025em;
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
 }
 
 /* Focus visibility for WCAG AA compliance */
@@ -87,37 +96,45 @@ h4,
   background-size: 32px 33px;
 }
 
-/* Editorial typography scale */
-.type-h1-page {
-  font-family: var(--font-heading);
-  font-size: clamp(2.35rem, 4.8vw, 4.1rem);
-  font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -0.035em;
-}
-
-.type-h2 {
-  font-family: var(--font-heading);
-  font-size: clamp(1.85rem, 3.4vw, 2.95rem);
-  font-weight: 500;
-  line-height: 1.08;
+/* Editorial typography scale (Instrument Serif display + Inter body) */
+.type-hero {
+  font-family: var(--font-editorial);
+  font-size: clamp(2.85rem, 6.2vw, 5.75rem);
+  font-weight: 400;
+  line-height: 0.98;
   letter-spacing: -0.03em;
 }
 
-.type-h3 {
-  font-family: var(--font-heading);
-  font-size: clamp(1.3rem, 2.1vw, 1.75rem);
-  font-weight: 500;
-  line-height: 1.16;
+.type-h1-page {
+  font-family: var(--font-editorial);
+  font-size: clamp(2.6rem, 5.4vw, 4.75rem);
+  font-weight: 400;
+  line-height: 1;
   letter-spacing: -0.025em;
 }
 
-.type-statement {
-  font-family: var(--font-heading);
-  font-size: clamp(1.45rem, 2.8vw, 2.35rem);
-  font-weight: 500;
+.type-h2 {
+  font-family: var(--font-editorial);
+  font-size: clamp(2.1rem, 4vw, 3.65rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.type-h3 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  font-weight: 600;
   line-height: 1.2;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
+}
+
+.type-statement {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.75rem, 3.3vw, 2.85rem);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
 }
 
 /* 1. Hero editorial settle zoom */

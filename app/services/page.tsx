@@ -97,8 +97,8 @@ function ProgramIcon({ name }: { name: (typeof INCLUDED_HIGHLIGHTS)[number]["ico
 export default function ServicesPage() {
   return (
     <div className="bg-white">
-      {/* 1. Full-Section Edge-to-Edge Sub-Hero */}
-      <section className="relative flex min-h-[54svh] w-full items-end overflow-hidden bg-ink pt-28 pb-14 sm:pb-20">
+      {/* 1. Full-Section Edge-to-Edge Sub-Hero (Bright Blue Backdrop + Light Blue Text) */}
+      <section className="relative flex min-h-[54svh] w-full items-end overflow-hidden bg-primary pt-28 pb-14 sm:pb-20">
         <PhotoPlaceholder
           src="/images/taili-hero.jpg"
           priority
@@ -111,13 +111,13 @@ export default function ServicesPage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#0B1B2B]/85 via-[#0B1B2B]/45 to-[#0B1B2B]/50"
+          className="absolute inset-0 bg-gradient-to-t from-[#4B5AB2]/95 via-[#4B5AB2]/70 to-[#151312]/55"
         />
 
         <div className="relative z-10 mx-auto w-full max-w-[1360px] px-5 md:px-8">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-primary">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-lilac">
                 {LUVION_CONTACT.company} &bull; {LUVION_CONTACT.city}
               </p>
               <h1 className="type-h1-page mt-3 text-white">
@@ -125,7 +125,7 @@ export default function ServicesPage() {
               </h1>
             </div>
             <div className="flex flex-col items-start gap-5 md:items-end">
-              <p className="max-w-sm text-sm leading-relaxed text-white/85 md:text-right">
+              <p className="max-w-sm text-sm leading-relaxed text-sky-text md:text-right">
                 Own a 100% electric motorcycle, partner through Kabaza
                 Management, or book clean city rides across Lilongwe with{" "}
                 {RIDE_PRICING.partnerName}.
@@ -141,15 +141,15 @@ export default function ServicesPage() {
       </section>
 
       {/* 2. What We Offer + 3 Service Pillars */}
-      <section className="mx-auto max-w-[1280px] px-5 pt-16 pb-20 sm:px-8">
+      <section className="mx-auto max-w-[1320px] px-5 pt-16 pb-20 md:px-10">
         <Reveal>
           <div className="mb-14 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent">
                 {LUVION_CONTACT.slogan}
               </p>
-              <h2 className="mt-2 font-heading text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-5xl">
-                What We Offer
+              <h2 className="type-h2 mt-2 text-ink">
+                What We <span className="italic text-primary">Offer.</span>
               </h2>
             </div>
 
@@ -171,9 +171,9 @@ export default function ServicesPage() {
         <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
           {/* Pillar 1: Electric Motorcycle */}
           <Reveal delay={40}>
-            <article className="editorial-card group flex h-full flex-col justify-between gap-6 rounded-3xl border border-border-subtle bg-soft/60 p-6 hover:border-ink/30">
+            <article className="editorial-card group flex h-full flex-col justify-between gap-6 rounded-[10px] border border-border-subtle bg-soft/60 p-6 hover:border-ink/30">
               <div className="flex flex-col gap-4">
-                <div className="overflow-hidden rounded-xl bg-ice">
+                <div className="overflow-hidden rounded-[8px] bg-ice">
                   <PhotoPlaceholder
                     src="/images/taili-cutout.png"
                     fit="contain"
@@ -212,11 +212,11 @@ export default function ServicesPage() {
             </article>
           </Reveal>
 
-          {/* Pillar 2: Kabaza Management */}
+          {/* Pillar 2: Kabaza Management (Bright Blue Featured Card + Light Blue Text) */}
           <Reveal delay={100}>
-            <article className="editorial-card group flex h-full flex-col justify-between gap-6 rounded-3xl border border-primary/40 bg-ice p-6 hover:border-accent/50">
+            <article className="editorial-card group flex h-full flex-col justify-between gap-6 rounded-[10px] bg-primary p-6 text-white">
               <div className="flex flex-col gap-4">
-                <div className="overflow-hidden rounded-xl bg-white">
+                <div className="overflow-hidden rounded-[8px] bg-white">
                   <PhotoPlaceholder
                     src="/images/taili-rhino.jpg"
                     sizes="(max-width: 768px) 100vw, 33vw"
@@ -228,17 +228,17 @@ export default function ServicesPage() {
                   />
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-accent tabular-nums">
+                  <span className="font-mono text-xs font-semibold text-lilac tabular-nums">
                     02
                   </span>
-                  <span className="font-mono text-base font-semibold text-accent">
+                  <span className="font-mono text-base font-semibold text-sky-text">
                     Monthly Returns
                   </span>
                 </div>
-                <h3 className="font-heading text-2xl font-medium text-ink">
+                <h3 className="font-heading text-2xl font-medium text-white">
                   Kabaza Management
                 </h3>
-                <p className="text-sm leading-relaxed text-ink-muted">
+                <p className="text-sm leading-relaxed text-sky-text">
                   Buy a bike and sign a management agreement. Luvion handles the rider,
                   daily operations, and collections while paying you agreed monthly
                   returns.
@@ -246,7 +246,7 @@ export default function ServicesPage() {
               </div>
               <Link
                 href="/kabaza-management"
-                className="inline-flex items-center gap-2 pt-2 text-sm font-semibold text-accent hover:underline"
+                className="inline-flex items-center gap-2 pt-2 text-sm font-semibold text-white hover:text-lilac"
               >
                 <span>See Kabaza Steps</span>
                 <span aria-hidden="true">&rarr;</span>
@@ -256,9 +256,9 @@ export default function ServicesPage() {
 
           {/* Pillar 3: Book a Ride */}
           <Reveal delay={160}>
-            <article className="editorial-card group flex h-full flex-col justify-between gap-6 rounded-3xl border border-border-subtle bg-soft/60 p-6 hover:border-ink/30">
+            <article className="editorial-card group flex h-full flex-col justify-between gap-6 rounded-[10px] border border-border-subtle bg-soft/60 p-6 hover:border-ink/30">
               <div className="flex flex-col gap-4">
-                <div className="overflow-hidden rounded-xl bg-white">
+                <div className="overflow-hidden rounded-[8px] bg-white">
                   <PhotoPlaceholder
                     src="/images/taili-saibei.jpg"
                     sizes="(max-width: 768px) 100vw, 33vw"

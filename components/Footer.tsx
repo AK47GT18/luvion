@@ -245,7 +245,7 @@ export function Footer() {
         aria-hidden="true"
         className="pointer-events-none select-none overflow-hidden text-center"
       >
-        <p className="-mb-4 font-heading text-[22vw] font-bold leading-[0.82] tracking-[-0.04em] text-[#0B5C99]/[0.06] sm:-mb-8 sm:text-[18vw] lg:text-[15.5rem]">
+        <p className="-mb-4 font-heading text-[22vw] font-bold leading-[0.82] tracking-[-0.04em] text-primary/[0.08] sm:-mb-8 sm:text-[18vw] lg:text-[15.5rem]">
           Luvion
         </p>
       </div>
