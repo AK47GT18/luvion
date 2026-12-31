@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_MW",
-    url: SITE_URL,
+    url: "/",
     siteName: "Luvion",
     title: "Electric Motorcycles & Mobility in Malawi | Luvion",
     description:
@@ -52,6 +52,12 @@ export const metadata: Metadata = {
         height: 630,
         alt: "Luvion electric mobility in Lilongwe, Malawi",
       },
+      {
+        url: "/images/taili-hero-hd.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Luvion Taili Electric Motorcycle in Lilongwe",
+      },
     ],
   },
   twitter: {
@@ -59,7 +65,7 @@ export const metadata: Metadata = {
     title: "Electric Motorcycles & Mobility in Malawi | Luvion",
     description:
       "Discover electric motorcycles, Kabaza management, and Vroom rides in Lilongwe, Malawi.",
-    images: ["/twitter-image"],
+    images: ["/opengraph-image", "/images/taili-hero-hd.jpg"],
   },
   robots: {
     index: true,

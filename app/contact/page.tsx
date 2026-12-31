@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal, WordReveal } from "@/components/Reveal";
+import { BlueCircleAction, EditorialLink } from "@/components/RollButton";
 import { ContactForm } from "@/components/ContactForm";
 import { ContactFaq } from "@/components/ContactFaq";
 import { JsonLd } from "@/components/JsonLd";
@@ -137,23 +138,32 @@ export default function ContactPage() {
         />
       </section>
 
-      {/* 5. Big Editorial Closing Statement (1-to-1 with Template) */}
-      <section className="mx-auto max-w-[1280px] px-4 pt-12 pb-20 md:px-8">
-        <Reveal>
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <h2 className="max-w-3xl font-heading text-[32px] font-semibold leading-tight tracking-[-0.5px] text-ink lg:text-[64px] lg:leading-[70px] lg:tracking-[-1.5px]">
-              LET&apos;S BUILD
-              <br />
-              <span className="md:pl-24">A CLEANER</span>
-              <br />
-              LILONGWE FLEET!
-            </h2>
-            <Link
-              href="/motorcycle"
-              className="inline-flex items-center justify-center self-start bg-primary px-6 py-3 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-primary-hover md:self-end"
-            >
-              Reserve Electric Motorcycle
-            </Link>
+      {/* 5. Bright-Blue Editorial CTA Band (Matching the Rest of the Site) */}
+      <section className="w-full bg-primary text-white">
+        <Reveal variant="rise">
+          <div className="mx-auto flex max-w-[1320px] flex-col justify-between gap-10 px-5 py-20 md:flex-row md:items-end md:px-10 md:py-24">
+            <div className="max-w-2xl space-y-3">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-lilac">
+                {LUVION_CONTACT.slogan} &bull; {LUVION_CONTACT.city}
+              </p>
+              <h2 className="type-h2 text-white">
+                Let&apos;s build a cleaner Lilongwe fleet.
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-7">
+              <BlueCircleAction
+                href="/motorcycle"
+                label="Explore Taili"
+                tone="light"
+              />
+              <EditorialLink
+                href={LUVION_CONTACT.whatsappBase}
+                label={`WhatsApp ${LUVION_CONTACT.phoneDisplay}`}
+                tone="light"
+                external
+              />
+            </div>
           </div>
         </Reveal>
       </section>
