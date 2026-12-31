@@ -88,11 +88,11 @@ export default function RootLayout({
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}
     >
       <body
         suppressHydrationWarning
-        className="min-h-full flex flex-col bg-background text-ink selection:bg-primary/40 selection:text-ink"
+        className="flex min-h-svh flex-col bg-background text-ink selection:bg-primary/40 selection:text-ink"
       >
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <SiteChrome>{children}</SiteChrome>
