@@ -1,26 +1,400 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #ffffff;
+  --soft: #f5f7fa;
+  --ice: #eef7ff;
+  --primary: #5bb8f5;
+  --primary-hover: #46aae9;
+  --accent: #0b5c99;
+  --ink: #0b1b2b;
+  --ink-muted: #4b5e71;
+  --border-subtle: #e2e8f0;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 0.28s;
+  --duration-med: 0.55s;
+  --duration-slow: 0.85s;
+  --duration-hero: 1.4s;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-soft: var(--soft);
+  --color-ice: var(--ice);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border-subtle: var(--border-subtle);
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-sora), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-editorial: var(--font-sora), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.025em;
+}
+
+/* Focus visibility for WCAG AA compliance */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Clean underline-only inputs for editorial forms (no box border/outline on focus) */
+.underline-input,
+.underline-input:focus,
+.underline-input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Architectural 32x33 dashed blueprint grid surfaces (inspired by inspo) */
+.bg-grid-light {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='33'%3E%3Cpath fill='none' stroke='rgba(11, 27, 43, 0.06)' stroke-dasharray='4 4' d='M0 .5h32M.5 0v33'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 32px 33px;
+}
+
+.bg-grid-dark {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='33'%3E%3Cpath fill='none' stroke='rgba(255, 255, 255, 0.07)' stroke-dasharray='4 4' d='M0 .5h32M.5 0v33'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 32px 33px;
+}
+
+/* Editorial typography scale */
+.type-h1-page {
+  font-family: var(--font-heading);
+  font-size: clamp(2.35rem, 4.8vw, 4.1rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.type-h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.85rem, 3.4vw, 2.95rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.type-h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 2.1vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+}
+
+.type-statement {
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 2.8vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+/* 1. Hero editorial settle zoom */
+@keyframes hero-zoom-out {
+  0% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-hero-zoom {
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-hero-zoom {
+    animation: hero-zoom-out var(--duration-hero) var(--ease-editorial) backwards;
+  }
+}
+
+/* 2. Word-by-word headline reveal */
+@keyframes word-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.word-reveal-item {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .word-reveal-item {
+    opacity: 0;
+    animation: word-reveal 550ms var(--ease-editorial) forwards;
+    animation-delay: var(--word-delay, 0ms);
+  }
+}
+
+/* 3. Page fade transition */
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-page-fade {
+    animation: page-fade-in 360ms var(--ease-editorial) forwards;
+  }
+}
+
+/* 4. Fade-and-rise scroll reveal */
+.reveal-base {
+  transition: opacity var(--duration-slow) var(--ease-editorial),
+    transform var(--duration-slow) var(--ease-editorial);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-hidden {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-hidden,
+  .reveal-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 4b. Rolling pill button + rotating diagonal arrow */
+.roll-track {
+  display: grid;
+  height: 1.25em;
+  line-height: 1.25em;
+  overflow: hidden;
+}
+
+.roll-track > span {
+  display: block;
+  transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+.arrow-turn {
+  transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .roll-group:hover .roll-track > span {
+    transform: translateY(-100%);
+  }
+  .roll-group:hover .arrow-turn {
+    transform: rotate(45deg);
+  }
+}
+
+/* 4c. Header nav link hairline underline */
+.nav-link-line {
+  width: 0%;
+  opacity: 0;
+  transition: width var(--duration-fast) var(--ease-editorial),
+    opacity var(--duration-fast) var(--ease-editorial);
+}
+
+@media (hover: hover) {
+  .nav-link:hover .nav-link-line,
+  .nav-link[data-active="true"] .nav-link-line {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+.nav-link[data-active="true"] .nav-link-line {
+  width: 100%;
+  opacity: 1;
+}
+
+/* 4d. Editorial card lift & image zoom */
+.editorial-card {
+  transition: transform 0.45s var(--ease-editorial),
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.45s var(--ease-editorial);
+}
+
+.editorial-card-photo {
+  transition: transform 0.7s var(--ease-editorial);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .editorial-card:hover {
+    transform: translateY(-3px);
+  }
+  .editorial-card:hover .editorial-card-photo {
+    transform: scale(1.05);
+  }
+  .editorial-card:hover .arrow-turn {
+    transform: rotate(45deg);
+  }
+}
+
+/* 5. Kinetic marquee track */
+@keyframes luvion-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-marquee {
+    animation: luvion-marquee 26s linear infinite;
+  }
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+}
+
+/* 6. Form input shake on invalid submit */
+@keyframes input-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-shake {
+    animation: input-shake 280ms ease-in-out;
+  }
+}
+
+/* 7. Floating label pattern */
+.floating-group {
+  position: relative;
+}
+
+.floating-input {
+  width: 100%;
+  min-height: 54px;
+  padding: 1.35rem 1rem 0.5rem;
+  font-size: max(1rem, 1em);
+  line-height: 1.4;
+  color: var(--ink);
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.floating-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(91, 184, 245, 0.22);
+  outline: none;
+}
+
+.floating-input[aria-invalid="true"] {
+  border-color: #b91c1c;
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+}
+
+.floating-label {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1),
+    color 180ms ease;
+}
+
+.floating-input:focus + .floating-label,
+.floating-input:not(:placeholder-shown) + .floating-label {
+  transform: translateY(-0.55rem) scale(0.78);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.floating-input[aria-invalid="true"] + .floating-label {
+  color: #b91c1c;
+}
+
+/* 8. Success checkmark draw */
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-check-draw {
+  stroke-dasharray: 36;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-check-draw {
+    stroke-dashoffset: 36;
+    animation: check-draw 280ms ease-out 60ms forwards;
+  }
 }
